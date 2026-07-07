@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ======================================================================
+       Case study: AI File Explorer (echoforfiles.com)
+       All content is plain HTML below — edit the text in place.
+       ====================================================================== -->
+
+  <title>AI File Explorer — Aditya Pall</title>
+  <meta name="description" content="AI File Explorer: an Electron desktop app with LLM-assisted hybrid semantic + keyword file search, built by Aditya Pall.">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Minimal nav: back to the main page -->
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a class="nav__brand" href="../index.html">Aditya Pall</a>
+      <ul class="nav__links">
+        <li><a href="../index.html#projects">← All projects</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ================= CASE-STUDY HEADER ================= -->
+    <header class="case-hero">
+      <div class="container container--narrow">
+        <p class="eyebrow">Case study · Desktop app</p>
+        <h1 class="case-hero__title">AI File Explorer</h1>
+        <p class="case-hero__lede">
+          A desktop file explorer that finds documents by what they mean,
+          not just what they're named — hybrid semantic + keyword search
+          that runs entirely on your machine.
+        </p>
+        <ul class="case-hero__facts">
+          <li>Personal project</li>
+          <li>Electron · React</li>
+          <li><a href="https://echoforfiles.com" target="_blank" rel="noopener">echoforfiles.com ↗</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- ================= CASE-STUDY BODY ================= -->
+    <article class="case-body container container--narrow">
+
+      <h2>The problem</h2>
+      <p>
+        Operating-system file search is literal: if you don't remember the
+        filename or an exact phrase inside the document, you're stuck
+        scrolling through folders. Most of what we actually remember about a
+        file is what it was <em>about</em> — "that PDF on internship tax
+        forms," "the notes from the systems lecture" — and literal search
+        can't answer questions like that.
+      </p>
+
+      <h2>The approach</h2>
+      <ul>
+        <li>
+          <strong>Index meaning and text together.</strong> Files are indexed
+          two ways: FlexSearch builds a fast keyword index, while
+          BAAI/bge-base-en-v1.5 embeddings stored in LanceDB capture semantic
+          meaning. Queries hit both indexes and the results are merged, so
+          exact matches and "close in meaning" matches both surface.
+        </li>
+        <li>
+          <strong>LLM-assisted search.</strong> A language model helps
+          interpret natural-language queries, so you can ask for files the
+          way you'd describe them to a person.
+        </li>
+        <li>
+          <strong>Local-first.</strong> Indexing and vector search run on the
+          user's machine — file contents don't need to leave the laptop to
+          become searchable.
+        </li>
+      </ul>
+
+      <h2>Highlights</h2>
+      <ul>
+        <li>Hybrid retrieval: FlexSearch keyword index + LanceDB vector search over bge-base-en-v1.5 embeddings.</li>
+        <li>Natural-language queries with LLM assistance.</li>
+        <li>Cross-platform desktop app built with Electron and React.</li>
+        <li>Live at <a href="https://echoforfiles.com" target="_blank" rel="noopener">echoforfiles.com</a>.</li>
+      </ul>
+
+      <h2>Stack</h2>
+      <ul class="tag-row" aria-label="Full technology stack">
+        <li><span class="tag">Electron</span></li>
+        <li><span class="tag">React</span></li>
+        <li><span class="tag">TypeScript</span></li>
+        <li><span class="tag">FlexSearch</span></li>
+        <li><span class="tag">LanceDB</span></li>
+        <li><span class="tag">bge-base-en-v1.5</span></li>
+        <li><span class="tag">LLM integration</span></li>
+      </ul>
+
+      <a class="case-back" href="../index.html#projects">← Back to all projects</a>
+    </article>
+
+  </main>
+
+  <footer class="footer footer--light">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <span>© 2026 Aditya Pall</span>
+      <a href="../index.html">adityapall — home</a>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
