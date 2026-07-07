@@ -1,65 +1,36 @@
-/* ==========================================================================
-   Aditya Pall — Portfolio stylesheet
-   --------------------------------------------------------------------------
-   THE LOOK: an engineer's notebook. Cream paper, black-espresso ink,
-   fountain-pen-blue accents, and a faint graph-paper grid at the top of
-   every page. One type family (IBM Plex) in three voices: Serif for
-   headings, Sans for body, Mono for labels/dates/tags.
-
-   HOW TO EDIT:
-   1. Colors + fonts live in the :root block right below. Change a hex value
-      there and it updates everywhere.
-   2. Each section of the page has its own clearly-labelled block further
-      down (NAV, HERO, PROJECTS, ...). Search for the section name in caps.
-   3. Spacing scale: sections use --section-pad; tweak once to loosen or
-      tighten the whole page.
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   1. DESIGN TOKENS  (edit these first)
-   -------------------------------------------------------------------------- */
 :root {
-  /* Palette — cream paper + ink + fountain-pen blue */
-  --bg:           #F6F1E4;  /* page background (cream paper) */
-  --surface:      #FFFDF6;  /* cards (warm white) */
-  --ink:          #211E16;  /* headings + dark contact band (espresso ink) */
-  --ink-soft:     #2C2819;  /* dark band hover surfaces */
-  --body:         #4C4638;  /* body text */
-  --muted:        #7C745F;  /* secondary text, dates */
-  --line:         #E0D8C3;  /* hairline borders */
-  --accent:       #2843B0;  /* fountain-pen blue — links, buttons, highlights */
-  --accent-deep:  #1D3184;  /* button hover */
-  --accent-wash:  rgba(40, 67, 176, 0.06);   /* tag chip fill */
-  --accent-edge:  rgba(40, 67, 176, 0.30);   /* tag chip border */
-  --grid-line:    rgba(40, 67, 176, 0.055);  /* graph-paper lines */
-  --on-dark:      #D9D2BD;  /* body text on the dark contact band */
-  --on-dark-dim:  #9A927B;  /* secondary text on the dark band */
-  --accent-light: #ADB9F1;  /* periwinkle — the accent's voice on dark bg */
+  --bg:           #F6F1E4;
+  --surface:      #FFFDF6;
+  --ink:          #211E16;
+  --ink-soft:     #2C2819;
+  --body:         #4C4638;
+  --muted:        #7C745F;
+  --line:         #E0D8C3;
+  --accent:       #2843B0;
+  --accent-deep:  #1D3184;
+  --accent-wash:  rgba(40, 67, 176, 0.06);
+  --accent-edge:  rgba(40, 67, 176, 0.30);
+  --grid-line:    rgba(40, 67, 176, 0.055);
+  --on-dark:      #D9D2BD;
+  --on-dark-dim:  #9A927B;
+  --accent-light: #ADB9F1;
 
-  /* Typography — one family, three voices */
   --font-display: "IBM Plex Serif", "Iowan Old Style", Georgia, serif;
   --font-body:    "IBM Plex Sans", "Helvetica Neue", sans-serif;
   --font-mono:    "IBM Plex Mono", "SF Mono", monospace;
 
-  /* Layout */
   --container:    1100px;
-  --section-pad:  60px;    /* vertical rhythm between sections */
+  --section-pad:  60px;
   --radius:       8px;
   --nav-height:   60px;
 
-  /* Shadows (kept very soft on purpose, warm-tinted) */
   --shadow-card:  0 10px 28px -18px rgba(33, 30, 22, 0.35);
 }
 
-/* --------------------------------------------------------------------------
-   2. RESET + BASE
-   -------------------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; }
 
-/* Smooth in-page scrolling, but only for people who haven't asked the OS
-   to reduce motion. */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
@@ -74,8 +45,6 @@ body {
   background-color: var(--bg);
 }
 
-/* Graph-paper grid band at the top of every page, fading out — the
-   "engineer's notebook" signature. Sits behind all content. */
 body::before {
   content: "";
   position: absolute;
@@ -114,33 +83,25 @@ img, svg { max-width: 100%; height: auto; }
 ul { padding-left: 1.2em; margin: 0 0 1em; }
 li { margin-bottom: 0.4em; }
 
-/* Visible keyboard focus everywhere */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-/* Shared centering container */
 .container {
   max-width: var(--container);
   margin: 0 auto;
   padding: 0 24px;
 }
 
-/* Narrow variant — used on case-study pages so the header column lines
-   up with the 720px article column below it. */
 .container--narrow { max-width: 720px; }
 
-/* Every major page section */
 .section {
   padding: var(--section-pad) 0;
-  /* keeps anchored headings clear of the sticky nav when jumping via nav */
   scroll-margin-top: calc(var(--nav-height) + 16px);
 }
 
-/* Section heading pattern: mono eyebrow with a rule running to the right
-   edge (like a labelled divider in a spec sheet), then the display title. */
 .eyebrow {
   display: flex;
   align-items: center;
@@ -166,9 +127,6 @@ li { margin-bottom: 0.4em; }
   margin-bottom: 28px;
 }
 
-/* --------------------------------------------------------------------------
-   3. BUTTONS + TAGS
-   -------------------------------------------------------------------------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -197,10 +155,8 @@ li { margin-bottom: 0.4em; }
 }
 .btn--ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-/* Small nav-sized variant */
 .btn--sm { padding: 6px 13px; font-size: 13px; border-radius: 6px; }
 
-/* Tech-stack tag chips — blue ink stamped on paper */
 .tag {
   display: inline-block;
   font-family: var(--font-mono);
@@ -222,21 +178,17 @@ li { margin-bottom: 0.4em; }
 }
 .tag-row li { margin: 0; }
 
-/* --------------------------------------------------------------------------
-   4. NAV  (sticky, minimal)
-   -------------------------------------------------------------------------- */
 .nav {
   position: sticky;
   top: 0;
   z-index: 50;
   height: var(--nav-height);
-  background: rgba(246, 241, 228, 0.85);   /* cream w/ transparency */
+  background: rgba(246, 241, 228, 0.85);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid transparent;
   transition: border-color 0.25s ease;
 }
-/* JS adds .nav--scrolled after you scroll — reveals the hairline */
 .nav--scrolled { border-bottom-color: var(--line); }
 
 .nav__inner {
@@ -266,7 +218,7 @@ li { margin-bottom: 0.4em; }
   list-style: none;
   margin: 0;
   padding: 0;
-  overflow-x: auto;          /* on narrow phones the row scrolls sideways */
+  overflow-x: auto;
   scrollbar-width: none;
 }
 .nav__links::-webkit-scrollbar { display: none; }
@@ -281,25 +233,17 @@ li { margin-bottom: 0.4em; }
 }
 .nav__links a:hover { color: var(--accent); text-decoration: none; }
 
-/* JS scroll-spy marks the section currently in view */
 .nav__links a.is-active {
   color: var(--accent);
   border-bottom: 2px solid var(--accent);
 }
 
-/* The Resume button in the nav keeps its own colors — this needs to win
-   over the generic ".nav__links a" rules above. */
 .nav__links a.btn--primary,
 .nav__links a.btn--primary:hover {
   color: #fff;
   border-bottom: none;
 }
 
-/* --------------------------------------------------------------------------
-   5. HERO
-   -------------------------------------------------------------------------- */
-/* Longhand on purpose: .hero shares an element with .container, and a
-   padding shorthand here would wipe out the container's side padding. */
 .hero { padding-top: 64px; padding-bottom: 60px; }
 
 .hero__meta {
@@ -330,7 +274,6 @@ li { margin-bottom: 0.4em; }
   align-items: center;
 }
 
-/* "Currently:" status line under the buttons */
 .hero__now {
   display: flex;
   align-items: center;
@@ -348,9 +291,6 @@ li { margin-bottom: 0.4em; }
   flex-shrink: 0;
 }
 
-/* --------------------------------------------------------------------------
-   6. PROJECTS  (the section with the most visual weight)
-   -------------------------------------------------------------------------- */
 .project-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -373,7 +313,6 @@ li { margin-bottom: 0.4em; }
   box-shadow: var(--shadow-card);
 }
 
-/* Flagship card spans both columns and holds the architecture diagram */
 .project-card--featured {
   grid-column: 1 / -1;
   display: grid;
@@ -412,8 +351,6 @@ li { margin-bottom: 0.4em; }
   font-weight: 600;
 }
 
-/* Architecture schematic inside the featured card — sits on its own
-   patch of graph paper, echoing the hero grid */
 .project-card__diagram {
   background-color: var(--bg);
   background-image:
@@ -425,9 +362,6 @@ li { margin-bottom: 0.4em; }
   padding: 16px;
 }
 
-/* --------------------------------------------------------------------------
-   7. EXPERIENCE
-   -------------------------------------------------------------------------- */
 .xp-list {
   display: flex;
   flex-direction: column;
@@ -437,7 +371,7 @@ li { margin-bottom: 0.4em; }
 
 .xp-item {
   display: grid;
-  grid-template-columns: 180px 1fr;   /* mono date column | details */
+  grid-template-columns: 180px 1fr;
   gap: 24px;
   padding: 24px 0;
   border-bottom: 1px solid var(--line);
@@ -463,11 +397,6 @@ li { margin-bottom: 0.4em; }
 .xp-item ul { margin-bottom: 0; }
 .xp-item li:last-child { margin-bottom: 0; }
 
-/* --------------------------------------------------------------------------
-   8. SKILLS  — one spec-sheet card: group name in the left mono column,
-   tags on the right, hairline between rows. Mirrors the Experience layout
-   so the two sections read as one system.
-   -------------------------------------------------------------------------- */
 .skills-grid {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -497,10 +426,6 @@ li { margin-bottom: 0.4em; }
 
 .skill-group .tag-row { margin-top: 0; }
 
-/* --------------------------------------------------------------------------
-   9. EDUCATION & HONORS  /  CERTIFICATIONS
-   -------------------------------------------------------------------------- */
-/* Two columns: school details left, honors list right of a hairline */
 .edu-card {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -539,7 +464,6 @@ li { margin-bottom: 0.4em; }
   position: relative;
   margin: 0;
 }
-/* Small square accent marker instead of a bullet */
 .honors li::before {
   content: "";
   position: absolute;
@@ -552,7 +476,6 @@ li { margin-bottom: 0.4em; }
   border-radius: 2px;
 }
 
-/* Certifications reuse the card style in a responsive grid */
 .cert-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -575,9 +498,6 @@ li { margin-bottom: 0.4em; }
   margin: 0;
 }
 
-/* --------------------------------------------------------------------------
-   10. CONTACT  (dark espresso band closes the page)
-   -------------------------------------------------------------------------- */
 .contact {
   background: var(--ink);
   color: var(--on-dark);
@@ -591,7 +511,6 @@ li { margin-bottom: 0.4em; }
 
 .contact__lede { max-width: 520px; margin-bottom: 30px; }
 
-/* Big email link is the focal point */
 .contact__email {
   display: inline-block;
   font-family: var(--font-display);
@@ -638,9 +557,6 @@ li { margin-bottom: 0.4em; }
 .footer a { color: var(--on-dark-dim); }
 .footer a:hover { color: var(--bg); }
 
-/* --------------------------------------------------------------------------
-   11. PROJECT DETAIL PAGES  (projects/*.html)
-   -------------------------------------------------------------------------- */
 .case-hero {
   padding: 56px 0 40px;
   border-bottom: 1px solid var(--line);
@@ -658,7 +574,6 @@ li { margin-bottom: 0.4em; }
   margin-bottom: 22px;
 }
 
-/* Row of mono facts under the title: role, year, links */
 .case-hero__facts {
   display: flex;
   flex-wrap: wrap;
@@ -672,8 +587,6 @@ li { margin-bottom: 0.4em; }
 }
 .case-hero__facts li { margin: 0; }
 
-/* Long-form article column (longhand padding — shares an element with
-   .container, see the .hero note above) */
 .case-body {
   max-width: 720px;
   padding-top: 48px;
@@ -688,7 +601,6 @@ li { margin-bottom: 0.4em; }
 
 .case-body .project-card__diagram { margin: 10px 0 20px; }
 
-/* Back link at the bottom of a case study */
 .case-back {
   display: inline-block;
   margin-top: 36px;
@@ -697,26 +609,15 @@ li { margin-bottom: 0.4em; }
   font-size: 15px;
 }
 
-/* Light footer used on detail pages (no dark band there) */
 .footer--light {
   margin-top: 0;
   border-top: 1px solid var(--line);
   color: var(--muted);
 }
-/* The footer's inner .container must span full width, or its flex
-   children collapse toward the center. */
 .footer--light .container { width: 100%; }
 .footer--light a { color: var(--muted); }
 .footer--light a:hover { color: var(--accent); }
 
-/* --------------------------------------------------------------------------
-   12. SCROLL-REVEAL ANIMATION
-   --------------------------------------------------------------------------
-   Elements with class "reveal" start slightly lowered + transparent;
-   js/main.js adds .is-visible when they enter the viewport.
-   Delete the .reveal classes in the HTML (or this block) to remove
-   animations entirely.
-   -------------------------------------------------------------------------- */
 .reveal {
   opacity: 0;
   transform: translateY(16px);
@@ -727,7 +628,6 @@ li { margin-bottom: 0.4em; }
   transform: none;
 }
 
-/* People who prefer reduced motion see everything immediately */
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
@@ -737,12 +637,9 @@ li { margin-bottom: 0.4em; }
   .btn:hover, .project-card:hover { transform: none; }
 }
 
-/* --------------------------------------------------------------------------
-   13. RESPONSIVE BREAKPOINTS
-   -------------------------------------------------------------------------- */
 @media (max-width: 900px) {
   .project-card--featured {
-    grid-template-columns: 1fr;    /* diagram drops below the text */
+    grid-template-columns: 1fr;
     gap: 26px;
   }
 }
@@ -756,7 +653,7 @@ li { margin-bottom: 0.4em; }
   .cert-grid { grid-template-columns: 1fr; }
 
   .skill-group {
-    grid-template-columns: 1fr;    /* group name stacks above its tags */
+    grid-template-columns: 1fr;
     gap: 10px;
     padding: 16px 20px;
   }
@@ -772,18 +669,16 @@ li { margin-bottom: 0.4em; }
   }
 
   .xp-item {
-    grid-template-columns: 1fr;    /* dates stack above the role */
+    grid-template-columns: 1fr;
     gap: 6px;
     padding: 20px 0;
   }
 }
 
 @media (max-width: 560px) {
-  .nav__brand { display: none; }   /* hero already shows the name */
+  .nav__brand { display: none; }
   .nav__inner { justify-content: center; }
 
-  /* Tighten the link row so all five section links fit on one phone
-     screen; the Resume button is redundant here (it's the hero CTA). */
   .nav__inner { padding: 0 16px; }
   .nav__links { gap: 13px; }
   .nav__links a { font-size: 11px; }

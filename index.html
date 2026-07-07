@@ -1,454 +1,662 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- ======================================================================
-       Aditya Pall — Portfolio (main page)
-       ----------------------------------------------------------------------
-       EDITING GUIDE
-       - All content is plain HTML in this file; each section is marked with
-         a banner comment like the one you're reading.
-       - Colors/fonts: css/style.css, ":root" block at the top.
-       - Animations: elements with class "reveal" fade in on scroll.
-         Remove the class to pin an element, or see README.md to remove
-         animations everywhere.
-       - Resume: drop your real resume at /resume.pdf (same folder as this
-         file) — the buttons already point there.
-       ====================================================================== -->
+    <title>Aditya Pall — CS &amp; Data Science, UW–Madison</title>
+    <meta
+      name="description"
+      content="Aditya Pall is a Computer Science & Data Science student at UW–Madison building full-stack systems and AI infrastructure."
+    />
 
-  <title>Aditya Pall — CS &amp; Data Science, UW–Madison</title>
-  <meta name="description" content="Aditya Pall is a Computer Science & Data Science student at UW–Madison building full-stack systems and AI infrastructure.">
+    <meta
+      property="og:title"
+      content="Aditya Pall — CS & Data Science, UW–Madison"
+    />
+    <meta
+      property="og:description"
+      content="CS & Data Science student building full-stack systems and AI infrastructure."
+    />
+    <meta property="og:type" content="website" />
 
-  <!-- Social-share preview (shows when the link is pasted in Slack/LinkedIn) -->
-  <meta property="og:title" content="Aditya Pall — CS & Data Science, UW–Madison">
-  <meta property="og:description" content="CS & Data Science student building full-stack systems and AI infrastructure.">
-  <meta property="og:type" content="website">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
 
-  <!-- Fonts: IBM Plex Serif (headings) · IBM Plex Sans (body) · IBM Plex Mono (labels) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-
-  <!-- ====================================================================
-       NAV — sticky, jumps to each section
-       ==================================================================== -->
-  <nav class="nav" id="nav" aria-label="Main navigation">
-    <div class="nav__inner">
-      <a class="nav__brand" href="#top">Aditya Pall</a>
-      <ul class="nav__links">
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a class="btn btn--primary btn--sm" href="resume.pdf" download>Resume</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <main id="top">
-
-    <!-- ==================================================================
-         HERO
-         ================================================================== -->
-    <header class="hero container">
-      <p class="hero__meta">Madison, WI — UW–Madison · CS &amp; Data Science · Class of 2028</p>
-      <h1 class="hero__name">Aditya Pall</h1>
-      <p class="hero__tagline">CS &amp; Data Science student building full-stack systems and AI&nbsp;infrastructure.</p>
-
-      <div class="hero__actions">
-        <!-- Swap /resume.pdf with your real resume file (keep the name) -->
-        <a class="btn btn--primary" href="resume.pdf" download>Download resume</a>
-        <a class="btn btn--ghost" href="https://github.com/adityapall1" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn--ghost" href="https://www.linkedin.com/in/adityapall" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn--ghost" href="mailto:apall@wisc.edu">Email</a>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <div class="nav__inner">
+        <a class="nav__brand" href="#top">Aditya Pall</a>
+        <ul class="nav__links">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li>
+            <a class="btn btn--primary btn--sm" href="resume.pdf" download
+              >Resume</a
+            >
+          </li>
+        </ul>
       </div>
+    </nav>
 
-      <!-- Status line — update whenever what you're doing changes -->
-      <p class="hero__now">
-        <span class="hero__now-dot" aria-hidden="true"></span>
-        Currently: SWE / iOS intern @ ZenZiee Corp &amp; building Recall
-      </p>
-    </header>
-
-    <!-- ==================================================================
-         PROJECTS — the flagship (Recall) gets a full-width card with an
-         architecture diagram; the others use half-width cards.
-         To add a project: copy one of the half-width <article> blocks.
-         ================================================================== -->
-    <section class="section" id="projects">
-      <div class="container">
-        <p class="eyebrow">Selected work</p>
-        <h2 class="section-title">Projects</h2>
-
-        <div class="project-grid">
-
-          <!-- ─── Flagship: Recall ─────────────────────────────────────── -->
-          <article class="project-card project-card--featured reveal">
-            <div>
-              <p class="project-card__label">Flagship project</p>
-              <h3 class="project-card__title">Recall</h3>
-              <p class="project-card__blurb">
-                AI assistants forget everything between conversations, and most
-                memory tools are single-user hacks. Recall is a multi-user,
-                MCP-based memory and knowledge system: hybrid semantic +
-                keyword retrieval fused with Reciprocal Rank Fusion, multi-user
-                OAuth (GitHub &amp; Google) with EdDSA-signed JWTs, and
-                production AWS infrastructure deployed by keyless OIDC CI/CD.
-              </p>
-              <ul class="tag-row" aria-label="Technologies used">
-                <li><span class="tag">FastAPI</span></li>
-                <li><span class="tag">pgvector</span></li>
-                <li><span class="tag">Voyage AI</span></li>
-                <li><span class="tag">AWS ECS Fargate</span></li>
-                <li><span class="tag">RDS Postgres</span></li>
-                <li><span class="tag">Valkey</span></li>
-                <li><span class="tag">GitHub Actions</span></li>
-                <li><span class="tag">Next.js</span></li>
-              </ul>
-              <div class="project-card__links">
-                <a href="projects/recall.html">Read the case study →</a>
-                <!-- TODO: point this at the actual Recall repo when public -->
-                <a href="https://github.com/adityapall1" target="_blank" rel="noopener">GitHub ↗</a>
-              </div>
-            </div>
-
-            <!-- Architecture schematic (inline SVG so it needs no image
-                 files; edit labels directly below) -->
-            <div class="project-card__diagram">
-              <svg viewBox="0 0 540 248" role="img"
-                   aria-label="Recall architecture: MCP clients reach FastAPI on ECS Fargate through an HTTPS load balancer; FastAPI talks to RDS Postgres with pgvector and a Valkey cache; a Next.js frontend on Vercel calls the same load balancer; GitHub Actions deploys via OIDC."
-                   font-family="IBM Plex Mono, monospace">
-                <title>Recall system architecture</title>
-                <defs>
-                  <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4"
-                          markerWidth="6.5" markerHeight="6.5"
-                          orient="auto-start-reverse">
-                    <path d="M0 0 L8 4 L0 8 z" fill="#8F8768"/>
-                  </marker>
-                </defs>
-
-                <!-- AWS boundary -->
-                <rect x="192" y="6" width="344" height="180" rx="8"
-                      fill="none" stroke="#CDC5A9" stroke-dasharray="5 5"/>
-                <text x="524" y="22" text-anchor="end" font-size="10"
-                      fill="#8F8768" letter-spacing="2">AWS</text>
-
-                <!-- Row 1: clients → ALB → FastAPI -->
-                <rect x="16" y="24" width="128" height="48" rx="6"
-                      fill="#FFFDF6" stroke="#DDD4BC"/>
-                <text x="80" y="45" text-anchor="middle" font-size="12"
-                      font-weight="500" fill="#211E16">MCP clients</text>
-                <text x="80" y="61" text-anchor="middle" font-size="10"
-                      fill="#6E6754">Claude · agents</text>
-
-                <rect x="208" y="24" width="128" height="48" rx="6"
-                      fill="#FFFDF6" stroke="#DDD4BC"/>
-                <text x="272" y="45" text-anchor="middle" font-size="12"
-                      font-weight="500" fill="#211E16">ALB</text>
-                <text x="272" y="61" text-anchor="middle" font-size="10"
-                      fill="#6E6754">HTTPS entrypoint</text>
-
-                <rect x="392" y="24" width="132" height="48" rx="6"
-                      fill="#FFFDF6" stroke="#2843B0" stroke-width="1.5"/>
-                <text x="458" y="45" text-anchor="middle" font-size="12"
-                      font-weight="500" fill="#2843B0">FastAPI</text>
-                <text x="458" y="61" text-anchor="middle" font-size="10"
-                      fill="#6E6754">ECS Fargate · arm64</text>
-
-                <line x1="148" y1="48" x2="202" y2="48"
-                      stroke="#8F8768" stroke-width="1.2" marker-end="url(#arr)"/>
-                <line x1="340" y1="48" x2="390" y2="48"
-                      stroke="#8F8768" stroke-width="1.2" marker-end="url(#arr)"/>
-
-                <!-- Row 2: data stores + frontend -->
-                <rect x="246" y="128" width="146" height="48" rx="6"
-                      fill="#FFFDF6" stroke="#DDD4BC"/>
-                <text x="319" y="149" text-anchor="middle" font-size="12"
-                      font-weight="500" fill="#211E16">Postgres</text>
-                <text x="319" y="165" text-anchor="middle" font-size="10"
-                      fill="#6E6754">RDS · pgvector</text>
-
-                <rect x="396" y="128" width="124" height="48" rx="6"
-                      fill="#FFFDF6" stroke="#DDD4BC"/>
-                <text x="458" y="149" text-anchor="middle" font-size="12"
-                      font-weight="500" fill="#211E16">Valkey</text>
-                <text x="458" y="165" text-anchor="middle" font-size="10"
-                      fill="#6E6754">cache (Redis)</text>
-
-                <rect x="16" y="128" width="128" height="48" rx="6"
-                      fill="#FFFDF6" stroke="#DDD4BC"/>
-                <text x="80" y="149" text-anchor="middle" font-size="12"
-                      font-weight="500" fill="#211E16">Next.js UI</text>
-                <text x="80" y="165" text-anchor="middle" font-size="10"
-                      fill="#6E6754">Vercel</text>
-
-                <!-- FastAPI → Postgres (elbow) and → Valkey (straight) -->
-                <path d="M 428 72 V 100 H 319 V 122" fill="none"
-                      stroke="#8F8768" stroke-width="1.2" marker-end="url(#arr)"/>
-                <line x1="458" y1="72" x2="458" y2="122"
-                      stroke="#8F8768" stroke-width="1.2" marker-end="url(#arr)"/>
-                <!-- Next.js → ALB (elbow) -->
-                <path d="M 80 128 V 92 H 272 V 78" fill="none"
-                      stroke="#8F8768" stroke-width="1.2" marker-end="url(#arr)"/>
-
-                <!-- CI/CD -->
-                <text x="16" y="232" font-size="11" fill="#6E6754">GitHub Actions · OIDC — build &amp; deploy</text>
-                <path d="M 296 228 H 364 V 192" fill="none" stroke="#8F8768"
-                      stroke-width="1.2" stroke-dasharray="4 4"
-                      marker-end="url(#arr)"/>
-              </svg>
-            </div>
-          </article>
-
-          <!-- ─── AI File Explorer ─────────────────────────────────────── -->
-          <article class="project-card reveal">
-            <p class="project-card__label">Desktop app</p>
-            <h3 class="project-card__title">AI File Explorer</h3>
-            <p class="project-card__blurb">
-              File search that matches what a document means, not just what
-              it's named. An Electron + React desktop app with LLM-assisted
-              hybrid search: FlexSearch keyword indexing fused with LanceDB
-              vector search over BAAI/bge-base-en-v1.5 embeddings — all
-              running locally on your machine.
-            </p>
-            <ul class="tag-row" aria-label="Technologies used">
-              <li><span class="tag">Electron</span></li>
-              <li><span class="tag">React</span></li>
-              <li><span class="tag">FlexSearch</span></li>
-              <li><span class="tag">LanceDB</span></li>
-              <li><span class="tag">bge-base-en-v1.5</span></li>
-            </ul>
-            <div class="project-card__links">
-              <a href="projects/ai-file-explorer.html">Read more →</a>
-              <a href="https://echoforfiles.com" target="_blank" rel="noopener">echoforfiles.com ↗</a>
-            </div>
-          </article>
-
-          <!-- ─── Local Loop ───────────────────────────────────────────── -->
-          <article class="project-card reveal">
-            <p class="project-card__label">Team project</p>
-            <h3 class="project-card__title">Local Loop</h3>
-            <p class="project-card__blurb">
-              Campus happenings live in group chats and paper flyers, so most
-              students miss them. Local Loop is a React + Google Maps API +
-              Tailwind community app for map-based discovery of events and
-              places around campus — presented at MadCoders' end-of-year
-              symposium.
-            </p>
-            <ul class="tag-row" aria-label="Technologies used">
-              <li><span class="tag">React</span></li>
-              <li><span class="tag">Google Maps API</span></li>
-              <li><span class="tag">Tailwind CSS</span></li>
-              <li><span class="tag">Netlify</span></li>
-            </ul>
-            <div class="project-card__links">
-              <a href="projects/local-loop.html">Read more →</a>
-              <a href="https://group-7-project.netlify.app/local-loop" target="_blank" rel="noopener">Live site ↗</a>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         EXPERIENCE — newest first. To add a role, copy an .xp-item block.
-         ================================================================== -->
-    <section class="section" id="experience">
-      <div class="container">
-        <p class="eyebrow">Where I've worked</p>
-        <h2 class="section-title">Experience</h2>
-
-        <div class="xp-list">
-
-          <article class="xp-item reveal">
-            <p class="xp-item__dates">May 2026 — Aug 2026</p>
-            <div>
-              <h3 class="xp-item__role">Software Engineer / iOS App Intern</h3>
-              <p class="xp-item__org">ZenZiee Corp · Remote</p>
-              <ul>
-                <li>Building SwiftUI interfaces for an NSF-funded app that helps teens manage anxiety.</li>
-                <li>Working on a small remote team shipping iterative releases of a mental-health product.</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="xp-item reveal">
-            <p class="xp-item__dates">Summer 2024</p>
-            <div>
-              <h3 class="xp-item__role">Data &amp; Software Intern</h3>
-              <p class="xp-item__org">Keystone Technologies</p>
-              <ul>
-                <li>Led a team of 3 interns on data-processing and query-optimization work.</li>
-                <li>Improved query performance by ~30% on datasets of 1M+ rows using Quicksort, Merge Sort, and T-SQL optimization.</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="xp-item reveal">
-            <p class="xp-item__dates">Ongoing</p>
-            <div>
-              <h3 class="xp-item__role">Math &amp; CS Tutor</h3>
-              <p class="xp-item__org">High School Tutors</p>
-              <ul>
-                <li>Tutor high-school students in mathematics and computer science fundamentals.</li>
-              </ul>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         SKILLS — grouped, not a flat list. Add a skill by adding a
-         <li><span class="tag">…</span></li> to the right group.
-         ================================================================== -->
-    <section class="section" id="skills">
-      <div class="container">
-        <p class="eyebrow">Toolbox</p>
-        <h2 class="section-title">Skills</h2>
-
-        <div class="skills-grid">
-
-          <div class="skill-group reveal">
-            <h3 class="skill-group__name">Languages</h3>
-            <ul class="tag-row">
-              <li><span class="tag">Python</span></li>
-              <li><span class="tag">Swift</span></li>
-              <li><span class="tag">TypeScript</span></li>
-              <li><span class="tag">JavaScript</span></li>
-              <li><span class="tag">SQL / T-SQL</span></li>
-              <li><span class="tag">HTML / CSS</span></li>
-            </ul>
-          </div>
-
-          <div class="skill-group reveal">
-            <h3 class="skill-group__name">Frameworks</h3>
-            <ul class="tag-row">
-              <li><span class="tag">FastAPI</span></li>
-              <li><span class="tag">React</span></li>
-              <li><span class="tag">Next.js</span></li>
-              <li><span class="tag">SwiftUI</span></li>
-              <li><span class="tag">Electron</span></li>
-              <li><span class="tag">Tailwind CSS</span></li>
-            </ul>
-          </div>
-
-          <div class="skill-group reveal">
-            <h3 class="skill-group__name">Infra &amp; Cloud</h3>
-            <ul class="tag-row">
-              <li><span class="tag">AWS ECS Fargate</span></li>
-              <li><span class="tag">RDS Postgres</span></li>
-              <li><span class="tag">Docker</span></li>
-              <li><span class="tag">GitHub Actions (OIDC)</span></li>
-              <li><span class="tag">Redis / Valkey</span></li>
-              <li><span class="tag">Vercel · Netlify</span></li>
-            </ul>
-          </div>
-
-          <div class="skill-group reveal">
-            <h3 class="skill-group__name">AI / ML Tooling</h3>
-            <ul class="tag-row">
-              <li><span class="tag">Embeddings (Voyage, BGE)</span></li>
-              <li><span class="tag">Vector search (pgvector, LanceDB)</span></li>
-              <li><span class="tag">Hybrid retrieval / RRF</span></li>
-              <li><span class="tag">LLM integration</span></li>
-              <li><span class="tag">MCP servers</span></li>
-            </ul>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         EDUCATION & HONORS
-         ================================================================== -->
-    <section class="section" id="education">
-      <div class="container">
-        <p class="eyebrow">UW–Madison</p>
-        <h2 class="section-title">Education &amp; Honors</h2>
-
-        <div class="edu-card reveal">
-          <h3 class="edu-card__school">University of Wisconsin–Madison</h3>
-          <p class="edu-card__degree">B.S. Computer Science &amp; Data Science</p>
-          <p class="edu-card__meta">GPA 3.95 / 4.0 · Expected May 2028</p>
-
-          <ul class="honors">
-            <li>Dean's List — Fall 2025 &amp; Spring 2026</li>
-            <li>Marjorie E. Chapman Memorial Scholarship</li>
-            <li>MadCoders — Secretary-elect, 2026–2027</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         CERTIFICATIONS
-         ⚠ PLACEHOLDERS — replace the two cards below with your real
-         certifications (or delete this whole <section> if you'd rather
-         not show one yet). Copy a .cert-card block to add more.
-         ================================================================== -->
-    <section class="section" id="certifications">
-      <div class="container">
-        <p class="eyebrow">Credentials</p>
-        <h2 class="section-title">Certifications</h2>
-
-        <div class="cert-grid">
-
-          <div class="cert-card reveal">
-            <h3 class="cert-card__name">[Your certification name]</h3>
-            <p class="cert-card__issuer">Issuer · Year</p>
-          </div>
-
-          <div class="cert-card reveal">
-            <h3 class="cert-card__name">[Your certification name]</h3>
-            <p class="cert-card__issuer">Issuer · Year</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         CONTACT — dark closing band. Just links, no form.
-         ================================================================== -->
-    <section class="section contact" id="contact">
-      <div class="container">
-        <p class="eyebrow">Get in touch</p>
-        <h2 class="section-title">Contact</h2>
-        <p class="contact__lede">
-          I'm looking for software engineering and AI-lab internships.
-          If something here caught your eye, my inbox is open.
+    <main id="top">
+      <header class="hero container">
+        <p class="hero__meta">
+          Madison, WI — UW–Madison · CS &amp; Data Science · Class of 2028
+        </p>
+        <h1 class="hero__name">Aditya Pall</h1>
+        <p class="hero__tagline">
+          CS &amp; Data Science student building full-stack systems and
+          AI&nbsp;infrastructure.
         </p>
 
-        <a class="contact__email" href="mailto:apall@wisc.edu">apall@wisc.edu</a>
-
-        <div class="contact__links">
-          <a href="https://www.linkedin.com/in/adityapall" target="_blank" rel="noopener">linkedin.com/in/adityapall</a>
-          <a href="https://github.com/adityapall1" target="_blank" rel="noopener">github.com/adityapall1</a>
-          <a href="resume.pdf" download>resume.pdf ↓</a>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="resume.pdf" download
+            >Download resume</a
+          >
+          <a
+            class="btn btn--ghost"
+            href="https://github.com/adityapall1"
+            target="_blank"
+            rel="noopener"
+            >GitHub</a
+          >
+          <a
+            class="btn btn--ghost"
+            href="https://www.linkedin.com/in/adityapall"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn</a
+          >
+          <a class="btn btn--ghost" href="mailto:apall@wisc.edu">Email</a>
         </div>
 
-        <footer class="footer">
-          <span>© <span id="year">2026</span> Aditya Pall</span>
-        </footer>
-      </div>
-    </section>
+        <p class="hero__now">
+          <span class="hero__now-dot" aria-hidden="true"></span>
+          Currently: SWE / iOS intern @ ZenZiee Corp &amp; building Recall
+        </p>
+      </header>
 
-  </main>
+      <section class="section" id="projects">
+        <div class="container">
+          <p class="eyebrow">Selected work</p>
+          <h2 class="section-title">Projects</h2>
 
-  <!-- Scroll reveal + nav behavior. See js/main.js for comments. -->
-  <script src="js/main.js"></script>
-</body>
+          <div class="project-grid">
+            <article class="project-card project-card--featured reveal">
+              <div>
+                <p class="project-card__label">Flagship project</p>
+                <h3 class="project-card__title">Recall</h3>
+                <p class="project-card__blurb">
+                  AI assistants forget everything between conversations, and
+                  most memory tools are single-user hacks. Recall is a
+                  multi-user, MCP-based memory and knowledge system: hybrid
+                  semantic + keyword retrieval fused with Reciprocal Rank
+                  Fusion, multi-user OAuth (GitHub &amp; Google) with
+                  EdDSA-signed JWTs, and production AWS infrastructure deployed
+                  by keyless OIDC CI/CD.
+                </p>
+                <ul class="tag-row" aria-label="Technologies used">
+                  <li><span class="tag">FastAPI</span></li>
+                  <li><span class="tag">pgvector</span></li>
+                  <li><span class="tag">Voyage AI</span></li>
+                  <li><span class="tag">AWS ECS Fargate</span></li>
+                  <li><span class="tag">RDS Postgres</span></li>
+                  <li><span class="tag">Valkey</span></li>
+                  <li><span class="tag">GitHub Actions</span></li>
+                  <li><span class="tag">Next.js</span></li>
+                </ul>
+                <div class="project-card__links">
+                  <a href="projects/recall.html">Read the case study →</a>
+                  <a
+                    href="https://github.com/adityapall1"
+                    target="_blank"
+                    rel="noopener"
+                    >GitHub ↗</a
+                  >
+                </div>
+              </div>
+
+              <div class="project-card__diagram">
+                <svg
+                  viewBox="0 0 540 248"
+                  role="img"
+                  aria-label="Recall architecture: MCP clients reach FastAPI on ECS Fargate through an HTTPS load balancer; FastAPI talks to RDS Postgres with pgvector and a Valkey cache; a Next.js frontend on Vercel calls the same load balancer; GitHub Actions deploys via OIDC."
+                  font-family="IBM Plex Mono, monospace"
+                >
+                  <title>Recall system architecture</title>
+                  <defs>
+                    <marker
+                      id="arr"
+                      viewBox="0 0 8 8"
+                      refX="7"
+                      refY="4"
+                      markerWidth="6.5"
+                      markerHeight="6.5"
+                      orient="auto-start-reverse"
+                    >
+                      <path d="M0 0 L8 4 L0 8 z" fill="#8F8768" />
+                    </marker>
+                  </defs>
+
+                  <rect
+                    x="192"
+                    y="6"
+                    width="344"
+                    height="180"
+                    rx="8"
+                    fill="none"
+                    stroke="#CDC5A9"
+                    stroke-dasharray="5 5"
+                  />
+                  <text
+                    x="524"
+                    y="22"
+                    text-anchor="end"
+                    font-size="10"
+                    fill="#8F8768"
+                    letter-spacing="2"
+                  >
+                    AWS
+                  </text>
+
+                  <rect
+                    x="16"
+                    y="24"
+                    width="128"
+                    height="48"
+                    rx="6"
+                    fill="#FFFDF6"
+                    stroke="#DDD4BC"
+                  />
+                  <text
+                    x="80"
+                    y="45"
+                    text-anchor="middle"
+                    font-size="12"
+                    font-weight="500"
+                    fill="#211E16"
+                  >
+                    MCP clients
+                  </text>
+                  <text
+                    x="80"
+                    y="61"
+                    text-anchor="middle"
+                    font-size="10"
+                    fill="#6E6754"
+                  >
+                    Claude · agents
+                  </text>
+
+                  <rect
+                    x="208"
+                    y="24"
+                    width="128"
+                    height="48"
+                    rx="6"
+                    fill="#FFFDF6"
+                    stroke="#DDD4BC"
+                  />
+                  <text
+                    x="272"
+                    y="45"
+                    text-anchor="middle"
+                    font-size="12"
+                    font-weight="500"
+                    fill="#211E16"
+                  >
+                    ALB
+                  </text>
+                  <text
+                    x="272"
+                    y="61"
+                    text-anchor="middle"
+                    font-size="10"
+                    fill="#6E6754"
+                  >
+                    HTTPS entrypoint
+                  </text>
+
+                  <rect
+                    x="392"
+                    y="24"
+                    width="132"
+                    height="48"
+                    rx="6"
+                    fill="#FFFDF6"
+                    stroke="#2843B0"
+                    stroke-width="1.5"
+                  />
+                  <text
+                    x="458"
+                    y="45"
+                    text-anchor="middle"
+                    font-size="12"
+                    font-weight="500"
+                    fill="#2843B0"
+                  >
+                    FastAPI
+                  </text>
+                  <text
+                    x="458"
+                    y="61"
+                    text-anchor="middle"
+                    font-size="10"
+                    fill="#6E6754"
+                  >
+                    ECS Fargate · arm64
+                  </text>
+
+                  <line
+                    x1="148"
+                    y1="48"
+                    x2="202"
+                    y2="48"
+                    stroke="#8F8768"
+                    stroke-width="1.2"
+                    marker-end="url(#arr)"
+                  />
+                  <line
+                    x1="340"
+                    y1="48"
+                    x2="390"
+                    y2="48"
+                    stroke="#8F8768"
+                    stroke-width="1.2"
+                    marker-end="url(#arr)"
+                  />
+
+                  <rect
+                    x="246"
+                    y="128"
+                    width="146"
+                    height="48"
+                    rx="6"
+                    fill="#FFFDF6"
+                    stroke="#DDD4BC"
+                  />
+                  <text
+                    x="319"
+                    y="149"
+                    text-anchor="middle"
+                    font-size="12"
+                    font-weight="500"
+                    fill="#211E16"
+                  >
+                    Postgres
+                  </text>
+                  <text
+                    x="319"
+                    y="165"
+                    text-anchor="middle"
+                    font-size="10"
+                    fill="#6E6754"
+                  >
+                    RDS · pgvector
+                  </text>
+
+                  <rect
+                    x="396"
+                    y="128"
+                    width="124"
+                    height="48"
+                    rx="6"
+                    fill="#FFFDF6"
+                    stroke="#DDD4BC"
+                  />
+                  <text
+                    x="458"
+                    y="149"
+                    text-anchor="middle"
+                    font-size="12"
+                    font-weight="500"
+                    fill="#211E16"
+                  >
+                    Valkey
+                  </text>
+                  <text
+                    x="458"
+                    y="165"
+                    text-anchor="middle"
+                    font-size="10"
+                    fill="#6E6754"
+                  >
+                    cache (Redis)
+                  </text>
+
+                  <rect
+                    x="16"
+                    y="128"
+                    width="128"
+                    height="48"
+                    rx="6"
+                    fill="#FFFDF6"
+                    stroke="#DDD4BC"
+                  />
+                  <text
+                    x="80"
+                    y="149"
+                    text-anchor="middle"
+                    font-size="12"
+                    font-weight="500"
+                    fill="#211E16"
+                  >
+                    Next.js UI
+                  </text>
+                  <text
+                    x="80"
+                    y="165"
+                    text-anchor="middle"
+                    font-size="10"
+                    fill="#6E6754"
+                  >
+                    Vercel
+                  </text>
+
+                  <path
+                    d="M 428 72 V 100 H 319 V 122"
+                    fill="none"
+                    stroke="#8F8768"
+                    stroke-width="1.2"
+                    marker-end="url(#arr)"
+                  />
+                  <line
+                    x1="458"
+                    y1="72"
+                    x2="458"
+                    y2="122"
+                    stroke="#8F8768"
+                    stroke-width="1.2"
+                    marker-end="url(#arr)"
+                  />
+                  <path
+                    d="M 80 128 V 92 H 272 V 78"
+                    fill="none"
+                    stroke="#8F8768"
+                    stroke-width="1.2"
+                    marker-end="url(#arr)"
+                  />
+
+                  <text x="16" y="232" font-size="11" fill="#6E6754">
+                    GitHub Actions · OIDC — build &amp; deploy
+                  </text>
+                  <path
+                    d="M 296 228 H 364 V 192"
+                    fill="none"
+                    stroke="#8F8768"
+                    stroke-width="1.2"
+                    stroke-dasharray="4 4"
+                    marker-end="url(#arr)"
+                  />
+                </svg>
+              </div>
+            </article>
+
+            <article class="project-card reveal">
+              <p class="project-card__label">Desktop app</p>
+              <h3 class="project-card__title">AI File Explorer</h3>
+              <p class="project-card__blurb">
+                File search that matches what a document means, not just what
+                it's named. An Electron + React desktop app with LLM-assisted
+                hybrid search: FlexSearch keyword indexing fused with LanceDB
+                vector search over BAAI/bge-base-en-v1.5 embeddings — all
+                running locally on your machine.
+              </p>
+              <ul class="tag-row" aria-label="Technologies used">
+                <li><span class="tag">Electron</span></li>
+                <li><span class="tag">React</span></li>
+                <li><span class="tag">FlexSearch</span></li>
+                <li><span class="tag">LanceDB</span></li>
+                <li><span class="tag">bge-base-en-v1.5</span></li>
+              </ul>
+              <div class="project-card__links">
+                <a href="projects/ai-file-explorer.html">Read more →</a>
+                <a
+                  href="https://echoforfiles.com"
+                  target="_blank"
+                  rel="noopener"
+                  >echoforfiles.com ↗</a
+                >
+              </div>
+            </article>
+
+            <article class="project-card reveal">
+              <p class="project-card__label">Team project</p>
+              <h3 class="project-card__title">Local Loop</h3>
+              <p class="project-card__blurb">
+                Campus happenings live in group chats and paper flyers, so most
+                students miss them. Local Loop is a React + Google Maps API +
+                Tailwind community app for map-based discovery of events and
+                places around campus — presented at MadCoders' end-of-year
+                symposium.
+              </p>
+              <ul class="tag-row" aria-label="Technologies used">
+                <li><span class="tag">React</span></li>
+                <li><span class="tag">Google Maps API</span></li>
+                <li><span class="tag">Tailwind CSS</span></li>
+                <li><span class="tag">Netlify</span></li>
+              </ul>
+              <div class="project-card__links">
+                <a href="projects/local-loop.html">Read more →</a>
+                <a
+                  href="https://group-7-project.netlify.app/local-loop"
+                  target="_blank"
+                  rel="noopener"
+                  >Live site ↗</a
+                >
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="experience">
+        <div class="container">
+          <p class="eyebrow">Where I've worked</p>
+          <h2 class="section-title">Experience</h2>
+
+          <div class="xp-list">
+            <article class="xp-item reveal">
+              <p class="xp-item__dates">May 2026 — Aug 2026</p>
+              <div>
+                <h3 class="xp-item__role">
+                  Software Engineer / iOS App Intern
+                </h3>
+                <p class="xp-item__org">ZenZiee Corp · Remote</p>
+                <ul>
+                  <li>
+                    Building SwiftUI interfaces for an NSF-funded app that helps
+                    teens manage anxiety.
+                  </li>
+                  <li>
+                    Working on a small remote team shipping iterative releases
+                    of a mental-health product.
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="xp-item reveal">
+              <p class="xp-item__dates">June 2024 - August 2024</p>
+              <div>
+                <h3 class="xp-item__role">Data &amp; Software Intern</h3>
+                <p class="xp-item__org">Keystone Technologies</p>
+                <ul>
+                  <li>
+                    Led a team of 3 interns on data-processing and
+                    query-optimization work.
+                  </li>
+                  <li>
+                    Improved query performance by ~30% on datasets of 1M+ rows
+                    using Quicksort, Merge Sort, and T-SQL optimization.
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="xp-item reveal">
+              <p class="xp-item__dates">Ongoing</p>
+              <div>
+                <h3 class="xp-item__role">Math &amp; CS Tutor</h3>
+                <p class="xp-item__org">High School Tutors</p>
+                <ul>
+                  <li>
+                    Tutor high-school students in mathematics and computer
+                    science fundamentals.
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="container">
+          <p class="eyebrow">Toolbox</p>
+          <h2 class="section-title">Skills</h2>
+
+          <div class="skills-grid">
+            <div class="skill-group reveal">
+              <h3 class="skill-group__name">Languages</h3>
+              <ul class="tag-row">
+                <li><span class="tag">Python</span></li>
+                <li><span class="tag">Swift</span></li>
+                <li><span class="tag">TypeScript</span></li>
+                <li><span class="tag">JavaScript</span></li>
+                <li><span class="tag">SQL / T-SQL</span></li>
+                <li><span class="tag">HTML / CSS</span></li>
+              </ul>
+            </div>
+
+            <div class="skill-group reveal">
+              <h3 class="skill-group__name">Frameworks</h3>
+              <ul class="tag-row">
+                <li><span class="tag">FastAPI</span></li>
+                <li><span class="tag">React</span></li>
+                <li><span class="tag">Next.js</span></li>
+                <li><span class="tag">SwiftUI</span></li>
+                <li><span class="tag">Electron</span></li>
+                <li><span class="tag">Tailwind CSS</span></li>
+              </ul>
+            </div>
+
+            <div class="skill-group reveal">
+              <h3 class="skill-group__name">Infra &amp; Cloud</h3>
+              <ul class="tag-row">
+                <li><span class="tag">AWS ECS Fargate</span></li>
+                <li><span class="tag">RDS Postgres</span></li>
+                <li><span class="tag">Docker</span></li>
+                <li><span class="tag">GitHub Actions (OIDC)</span></li>
+                <li><span class="tag">Redis / Valkey</span></li>
+                <li><span class="tag">Vercel · Netlify</span></li>
+              </ul>
+            </div>
+
+            <div class="skill-group reveal">
+              <h3 class="skill-group__name">AI / ML Tooling</h3>
+              <ul class="tag-row">
+                <li><span class="tag">Embeddings (Voyage, BGE)</span></li>
+                <li>
+                  <span class="tag">Vector search (pgvector, LanceDB)</span>
+                </li>
+                <li><span class="tag">Hybrid retrieval / RRF</span></li>
+                <li><span class="tag">LLM integration</span></li>
+                <li><span class="tag">MCP servers</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="education">
+        <div class="container">
+          <p class="eyebrow">UW–Madison</p>
+          <h2 class="section-title">Education &amp; Honors</h2>
+
+          <div class="edu-card reveal">
+            <h3 class="edu-card__school">University of Wisconsin–Madison</h3>
+            <p class="edu-card__degree">
+              B.S. Computer Science &amp; Data Science
+            </p>
+            <p class="edu-card__meta">GPA 3.95 / 4.0 · Expected May 2028</p>
+
+            <ul class="honors">
+              <li>Dean's List — Fall 2025 &amp; Spring 2026</li>
+              <li>Marjorie E. Chapman Memorial Scholarship</li>
+              <li>MadCoders — Secretary-elect, 2026–2027</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="certifications">
+        <div class="container">
+          <p class="eyebrow">Credentials</p>
+          <h2 class="section-title">Certifications</h2>
+
+          <div class="cert-grid">
+            <div class="cert-card reveal">
+              <h3 class="cert-card__name">[Your certification name]</h3>
+              <p class="cert-card__issuer">Issuer · Year</p>
+            </div>
+
+            <div class="cert-card reveal">
+              <h3 class="cert-card__name">[Your certification name]</h3>
+              <p class="cert-card__issuer">Issuer · Year</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact">
+        <div class="container">
+          <p class="eyebrow">Get in touch</p>
+          <h2 class="section-title">Contact</h2>
+          <p class="contact__lede">
+            I'm looking for software engineering and AI-lab internships. If
+            something here caught your eye, my inbox is open.
+          </p>
+
+          <a class="contact__email" href="mailto:apall@wisc.edu"
+            >apall@wisc.edu</a
+          >
+
+          <div class="contact__links">
+            <a
+              href="https://www.linkedin.com/in/adityapall"
+              target="_blank"
+              rel="noopener"
+              >linkedin.com/in/adityapall</a
+            >
+            <a
+              href="https://github.com/adityapall1"
+              target="_blank"
+              rel="noopener"
+              >github.com/adityapall1</a
+            >
+            <a href="resume.pdf" download>resume.pdf ↓</a>
+          </div>
+
+          <footer class="footer">
+            <span>© <span id="year">2026</span> Aditya Pall</span>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/main.js"></script>
+  </body>
 </html>

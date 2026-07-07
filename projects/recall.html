@@ -4,12 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- ======================================================================
-       Case study: Recall
-       All content is plain HTML below — edit the text in place.
-       Styles are shared with the main page (css/style.css, section 11).
-       ====================================================================== -->
-
   <title>Recall — Aditya Pall</title>
   <meta name="description" content="Recall: a multi-user, MCP-based memory and knowledge system with hybrid vector + keyword search, built by Aditya Pall.">
 
@@ -21,7 +15,6 @@
 </head>
 <body>
 
-  <!-- Minimal nav: back to the main page -->
   <nav class="nav" id="nav" aria-label="Main navigation">
     <div class="nav__inner">
       <a class="nav__brand" href="../index.html">Aditya Pall</a>
@@ -34,7 +27,6 @@
 
   <main>
 
-    <!-- ================= CASE-STUDY HEADER ================= -->
     <header class="case-hero">
       <div class="container container--narrow">
         <p class="eyebrow">Case study · Flagship project</p>
@@ -47,13 +39,11 @@
         <ul class="case-hero__facts">
           <li>Personal project</li>
           <li>Full stack + infrastructure</li>
-          <!-- TODO: point this at the actual Recall repo when public -->
           <li><a href="https://github.com/adityapall1" target="_blank" rel="noopener">github.com/adityapall1 ↗</a></li>
         </ul>
       </div>
     </header>
 
-    <!-- ================= CASE-STUDY BODY ================= -->
     <article class="case-body container container--narrow">
 
       <h2>The problem</h2>
@@ -95,7 +85,6 @@
       </ul>
 
       <h2>Architecture</h2>
-      <!-- Same diagram as the main page; edit labels in the SVG text tags -->
       <div class="project-card__diagram">
         <svg viewBox="0 0 540 248" role="img"
              aria-label="Recall architecture: MCP clients reach FastAPI on ECS Fargate through an HTTPS load balancer; FastAPI talks to RDS Postgres with pgvector and a Valkey cache; a Next.js frontend on Vercel calls the same load balancer; GitHub Actions deploys via OIDC."
