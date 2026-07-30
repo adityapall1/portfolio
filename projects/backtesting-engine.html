@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Quantitative Backtesting Engine — Aditya Pall</title>
+  <meta name="description" content="An event-driven NBA betting backtester built from scratch in Python and NumPy: point-in-time data, hand-rolled logistic and ridge models, walk-forward validation, and a falsifiable negative result.">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a class="nav__brand" href="../index.html">Aditya Pall</a>
+      <ul class="nav__links">
+        <li><a href="../index.html#projects">← All projects</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <header class="case-hero">
+      <div class="container container--narrow">
+        <p class="eyebrow">Case study · Quantitative research</p>
+        <h1 class="case-hero__title">Quantitative Backtesting Engine</h1>
+        <p class="case-hero__lede">
+          An event-driven backtester for NBA betting markets, written from
+          scratch — no backtesting frameworks, no scikit-learn in the model
+          path. 24,440 games, 19 seasons, and a result that says the strategy
+          does not work.
+        </p>
+        <ul class="case-hero__facts">
+          <li>Personal project</li>
+          <li>Python · NumPy · SQLite</li>
+          <li>2008–2026 · 24,440 games</li>
+        </ul>
+      </div>
+    </header>
+
+    <article class="case-body container container--narrow">
+
+      <h2>The problem</h2>
+      <p>
+        Most public "betting model" projects report a profitable backtest.
+        Almost none of them are trustworthy, because the same handful of
+        mistakes inflates every result: the model peeks at data it wouldn't
+        have had at bet time, the strategy's parameters are tuned on the same
+        seasons used to score it, and the sportsbook's commission gets quietly
+        ignored. The interesting engineering problem isn't building a model —
+        it's building a harness where those mistakes are <em>structurally
+        impossible</em>, and then reporting whatever it says.
+      </p>
+
+      <h2>The approach</h2>
+      <ul>
+        <li>
+          <strong>Point-in-time data, enforced by the type system, not by
+          discipline.</strong> Every price is served through a single as-of
+          query over append-only snapshots, so the engine can only ever see
+          what existed before tip-off. Final scores live behind a
+          settlement-only interface that the bet-decision code physically
+          cannot reach — lookahead bias is prevented by architecture rather
+          than by remembering not to do it.
+        </li>
+        <li>
+          <strong>Models written by hand.</strong> Logistic regression for win
+          probability and ridge regression for point margin and game total,
+          implemented directly in NumPy, with a hand-rolled normal CDF turning
+          point forecasts into cover and over probabilities. Evaluation is on
+          <em>Brier score</em> and reliability curves rather than raw accuracy,
+          because bet sizing consumes probabilities — a model that is right
+          often but confident wrongly is worse than useless.
+        </li>
+        <li>
+          <strong>Devigging: recovering the fair price.</strong> A sportsbook's
+          quoted odds include its margin on both sides of the market. A
+          devigging module strips that margin out to recover the implied fair
+          probability — the same idea as removing the bid-ask spread to get a
+          fair mid-price — and bets are placed only where the model's edge over
+          that fair price clears a noise threshold.
+        </li>
+        <li>
+          <strong>Walk-forward validation with one shot at the holdout.</strong>
+          Expanding-window walk-forward across 17 test seasons, retraining at
+          every step and refitting the edge threshold on prior seasons only.
+          The final holdout season was touched exactly once, after every
+          parameter was locked, so the reported record is genuinely
+          out-of-sample.
+        </li>
+      </ul>
+
+      <h2>Architecture</h2>
+      <div class="project-card__diagram">
+        <svg viewBox="0 0 540 250" role="img"
+             aria-label="Backtest pipeline: historical odds and box scores feed a point-in-time store; the store feeds an as-of feature builder, which feeds hand-written logistic and ridge models; model output is devigged and compared against the fair price to find edge; surviving bets are sized flat or by fractional Kelly and written to a walk-forward ledger scored on ROI, closing line value, drawdown and bootstrap confidence intervals."
+             font-family="IBM Plex Mono, monospace">
+          <title>Backtesting engine pipeline</title>
+          <defs>
+            <marker id="arrq" viewBox="0 0 8 8" refX="7" refY="4"
+                    markerWidth="6.5" markerHeight="6.5"
+                    orient="auto-start-reverse">
+              <path d="M0 0 L8 4 L0 8 z" fill="#8F8768"/>
+            </marker>
+          </defs>
+
+          <rect x="16" y="24" width="140" height="48" rx="6"
+                fill="#FFFDF6" stroke="#DDD4BC"/>
+          <text x="86" y="45" text-anchor="middle" font-size="12"
+                font-weight="500" fill="#211E16">Sources</text>
+          <text x="86" y="61" text-anchor="middle" font-size="9.5"
+                fill="#6E6754">odds · box scores</text>
+
+          <line x1="160" y1="48" x2="196" y2="48"
+                stroke="#8F8768" stroke-width="1.2" marker-end="url(#arrq)"/>
+
+          <rect x="200" y="24" width="148" height="48" rx="6"
+                fill="#FFFDF6" stroke="#2843B0" stroke-width="1.5"/>
+          <text x="274" y="45" text-anchor="middle" font-size="12"
+                font-weight="500" fill="#2843B0">Point-in-time store</text>
+          <text x="274" y="61" text-anchor="middle" font-size="9.5"
+                fill="#6E6754">as-of queries only</text>
+
+          <line x1="352" y1="48" x2="388" y2="48"
+                stroke="#8F8768" stroke-width="1.2" marker-end="url(#arrq)"/>
+
+          <rect x="392" y="24" width="132" height="48" rx="6"
+                fill="#FFFDF6" stroke="#DDD4BC"/>
+          <text x="458" y="45" text-anchor="middle" font-size="12"
+                font-weight="500" fill="#211E16">Features</text>
+          <text x="458" y="61" text-anchor="middle" font-size="9.5"
+                fill="#6E6754">no lookahead</text>
+
+          <line x1="458" y1="72" x2="458" y2="114"
+                stroke="#8F8768" stroke-width="1.2" marker-end="url(#arrq)"/>
+
+          <rect x="392" y="120" width="132" height="48" rx="6"
+                fill="#FFFDF6" stroke="#DDD4BC"/>
+          <text x="458" y="141" text-anchor="middle" font-size="12"
+                font-weight="500" fill="#211E16">Models</text>
+          <text x="458" y="157" text-anchor="middle" font-size="9.5"
+                fill="#6E6754">logistic · ridge</text>
+
+          <line x1="388" y1="144" x2="352" y2="144"
+                stroke="#8F8768" stroke-width="1.2" marker-end="url(#arrq)"/>
+
+          <rect x="200" y="120" width="148" height="48" rx="6"
+                fill="#FFFDF6" stroke="#DDD4BC"/>
+          <text x="274" y="141" text-anchor="middle" font-size="12"
+                font-weight="500" fill="#211E16">Devig + edge</text>
+          <text x="274" y="157" text-anchor="middle" font-size="9.5"
+                fill="#6E6754">fair price vs. model</text>
+
+          <line x1="196" y1="144" x2="160" y2="144"
+                stroke="#8F8768" stroke-width="1.2" marker-end="url(#arrq)"/>
+
+          <rect x="16" y="120" width="140" height="48" rx="6"
+                fill="#FFFDF6" stroke="#DDD4BC"/>
+          <text x="86" y="141" text-anchor="middle" font-size="12"
+                font-weight="500" fill="#211E16">Sizing</text>
+          <text x="86" y="157" text-anchor="middle" font-size="9.5"
+                fill="#6E6754">flat · capped Kelly</text>
+
+          <path d="M 86 168 V 214 H 134" fill="none"
+                stroke="#8F8768" stroke-width="1.2" marker-end="url(#arrq)"/>
+
+          <rect x="140" y="192" width="284" height="46" rx="6"
+                fill="#FFFDF6" stroke="#DDD4BC"/>
+          <text x="282" y="212" text-anchor="middle" font-size="12"
+                font-weight="500" fill="#211E16">Walk-forward ledger</text>
+          <text x="282" y="228" text-anchor="middle" font-size="9.5"
+                fill="#6E6754">ROI · CLV · drawdown · bootstrap CI</text>
+        </svg>
+      </div>
+      <ul>
+        <li><strong>Store:</strong> append-only SQLite snapshots behind a single as-of query; settlement data isolated behind its own interface.</li>
+        <li><strong>Features:</strong> player-availability signals derived from 513K player-game rows ingested from the NBA stats API.</li>
+        <li><strong>Models:</strong> logistic and ridge regression implemented in NumPy, plus a hand-written normal CDF for cover and over probabilities.</li>
+        <li><strong>Execution:</strong> devigging, an edge threshold refit on prior seasons only, and flat or capped fractional Kelly staking.</li>
+        <li><strong>Evaluation:</strong> ROI against break-even, closing line value, a Sharpe-like ratio, max drawdown, and bootstrap confidence intervals — all built by hand.</li>
+      </ul>
+
+      <h2>What it found</h2>
+      <p>
+        On the single-shot holdout season, both markets lost money:
+        <strong>−5.64% ROI across 923 spread bets</strong> and
+        <strong>−8.61% across 954 totals</strong>, with 90% bootstrap intervals
+        lying entirely below zero. That is a falsifiable negative result, and
+        it is the honest headline: the NBA closing line is efficient against
+        public box-score information.
+      </p>
+      <p>Three follow-ups made the negative result mean something:</p>
+      <ul>
+        <li>
+          <strong>Benchmarked head-to-head against the closing line</strong> on
+          RMSE and log loss, then regressed realized outcomes on both forecasts
+          with standard errors computed via Newton's method — isolating how
+          much information, if any, the model added on top of the market price.
+        </li>
+        <li>
+          <strong>Bounded the value of information the model could never
+          have.</strong> A deliberately lookahead "oracle" feature established
+          the ceiling: even perfect foreknowledge of nightly player
+          availability would fall 0.08 points short of the 0.74 needed to break
+          even. The strategy doesn't fail from a fixable data gap.
+        </li>
+        <li>
+          <strong>Tested the market itself, with no model involved.</strong>
+          Measuring favorite-longshot bias across underdog buckets with
+          bootstrap intervals found it monotone in the textbook direction — but
+          consistently smaller than the sportsbook's commission, so it isn't
+          exploitable either.
+        </li>
+      </ul>
+
+      <h2>Making it fast</h2>
+      <ul>
+        <li>
+          Replaced a per-game scan of the player-availability table with a
+          <strong>binary-search as-of lookup</strong>, cutting feature
+          construction from 328s to 2.2s per season — a <strong>150×</strong>
+          speedup.
+        </li>
+        <li>
+          Vectorized the <strong>bootstrap resampler</strong> from 3.4 minutes
+          to 9 seconds (<strong>23×</strong>) by recognizing both statistics as
+          ratios of per-bet sums and drawing 10,000 resample indices in blocked
+          NumPy passes. Full-run time dropped from 7 minutes to 2.
+        </li>
+      </ul>
+
+      <h2>Proving it correct</h2>
+      <ul>
+        <li>
+          An end-to-end <strong>test suite over a synthetic fixture</strong>
+          with known team strengths asserts as-of query behavior, devigging,
+          settlement, Kelly caps, and a sign-convention check that requires the
+          fixture's near-oracle line to beat the model.
+        </li>
+        <li>
+          The engine was extended to live forward <strong>paper trading</strong>
+          through the identical decision path as the backtest — live bookmaker
+          prices are written into the same point-in-time store, and tests
+          assert both paths produce identical ledgers.
+        </li>
+        <li>
+          The hand-written logistic regression was cross-checked against
+          scikit-learn (mean absolute probability difference 0.0012,
+          correlation 1.0000). Platt scaling was skipped after reliability
+          curves showed no material miscalibration.
+        </li>
+        <li>
+          A data-integrity guard layer — duplicate detection, snapshot checks,
+          per-season sanity bounds — surfaced a corrupted final score in the
+          source feed.
+        </li>
+      </ul>
+
+      <h2>Stack</h2>
+      <ul class="tag-row" aria-label="Full technology stack">
+        <li><span class="tag">Python</span></li>
+        <li><span class="tag">NumPy</span></li>
+        <li><span class="tag">SQLite</span></li>
+        <li><span class="tag">Logistic regression</span></li>
+        <li><span class="tag">Ridge regression</span></li>
+        <li><span class="tag">Walk-forward validation</span></li>
+        <li><span class="tag">Bootstrap CIs</span></li>
+        <li><span class="tag">Fractional Kelly</span></li>
+      </ul>
+
+      <a class="case-back" href="../index.html#projects">← Back to all projects</a>
+    </article>
+
+  </main>
+
+  <footer class="footer footer--light">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <span>© 2026 Aditya Pall</span>
+      <a href="../index.html">adityapall — home</a>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>European Rail Navigator — Aditya Pall</title>
+  <meta name="description" content="European Rail Navigator: a JavaFX rail routing app built on a from-scratch Dijkstra graph and hash-table map, developed for CS400 at UW–Madison.">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a class="nav__brand" href="../index.html">Aditya Pall</a>
+      <ul class="nav__links">
+        <li><a href="../index.html#projects">← All projects</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <header class="case-hero">
+      <div class="container container--narrow">
+        <p class="eyebrow">Case study · Academic project</p>
+        <h1 class="case-hero__title">European Rail Navigator</h1>
+        <p class="case-hero__lede">
+          A rail routing application that finds the shortest path across the
+          European rail network — with the graph, the shortest-path search, and
+          the hash table underneath it all written from scratch.
+        </p>
+        <ul class="case-hero__facts">
+          <li>Academic · CS400</li>
+          <li>Java · JavaFX</li>
+          <li>UW–Madison</li>
+        </ul>
+      </div>
+    </header>
+
+    <article class="case-body container container--narrow">
+
+      <h2>The problem</h2>
+      <p>
+        Route planning across a rail network is a shortest-path problem on a
+        weighted graph — and the point of the project was to solve it without
+        reaching for a library. Building the data structures by hand is what
+        makes the algorithm's cost model concrete: how a priority queue drives
+        Dijkstra's frontier, and how hash-table load factor and collision
+        handling determine whether adjacency lookups stay constant-time.
+      </p>
+
+      <h2>The approach</h2>
+      <ul>
+        <li>
+          <strong>Shortest paths with Dijkstra's algorithm.</strong> Routes are
+          computed over a weighted graph of stations and connections, returning
+          both the path and its total cost.
+        </li>
+        <li>
+          <strong>Data structures written from scratch.</strong> Both
+          <code>DijkstraGraph</code> and <code>HashtableMap</code> were
+          implemented from the ground up rather than pulled from the Java
+          collections framework, then integrated behind the application layer.
+        </li>
+        <li>
+          <strong>JavaFX front end.</strong> A desktop interface sits on top of
+          the graph backend, letting a user pick an origin and destination and
+          see the computed route.
+        </li>
+        <li>
+          <strong>Team workflow.</strong> Built as a group project with a
+          defined backend/frontend split, including peer code review and unit
+          tests written against teammates' components — the same
+          interface-first discipline that makes a codebase safe for more than
+          one person to touch.
+        </li>
+      </ul>
+
+      <h2>Highlights</h2>
+      <ul>
+        <li>Dijkstra's algorithm over a custom graph implementation, no library shortest-path.</li>
+        <li>Hash-table map implemented from scratch and used as the graph's backing store.</li>
+        <li>JavaFX interface integrated with the backend through a shared interface contract.</li>
+        <li>Deployed to the UW–Madison CS department web server.</li>
+        <li>Peer code review and unit tests written for teammates' components.</li>
+      </ul>
+
+      <h2>Stack</h2>
+      <ul class="tag-row" aria-label="Full technology stack">
+        <li><span class="tag">Java</span></li>
+        <li><span class="tag">JavaFX</span></li>
+        <li><span class="tag">Dijkstra's algorithm</span></li>
+        <li><span class="tag">Custom hash table</span></li>
+        <li><span class="tag">JUnit</span></li>
+      </ul>
+
+      <a class="case-back" href="../index.html#projects">← Back to all projects</a>
+    </article>
+
+  </main>
+
+  <footer class="footer footer--light">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <span>© 2026 Aditya Pall</span>
+      <a href="../index.html">adityapall — home</a>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

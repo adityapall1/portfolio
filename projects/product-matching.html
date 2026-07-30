@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Grocery Product-Matching Pipeline — Aditya Pall</title>
+  <meta name="description" content="A five-stage entity-matching pipeline that correlates grocery products across two misaligned datasets using FAISS, TF-IDF, Reciprocal Rank Fusion, and LLM adjudication.">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a class="nav__brand" href="../index.html">Aditya Pall</a>
+      <ul class="nav__links">
+        <li><a href="../index.html#projects">← All projects</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <header class="case-hero">
+      <div class="container container--narrow">
+        <p class="eyebrow">Case study · Data pipeline</p>
+        <h1 class="case-hero__title">Grocery Product-Matching Pipeline</h1>
+        <p class="case-hero__lede">
+          Two large product catalogs describing the same groceries in
+          incompatible ways. A five-stage entity-matching pipeline reconciled
+          them into 12,721 verified matches for about 41 cents of compute.
+        </p>
+        <ul class="case-hero__facts">
+          <li>Personal project</li>
+          <li>Python · FAISS · TF-IDF</li>
+          <li>12,721 matches · ~$0.41</li>
+        </ul>
+      </div>
+    </header>
+
+    <article class="case-body container container--narrow">
+
+      <h2>The problem</h2>
+      <p>
+        The same box of cereal appears in one dataset as
+        <em>"Cheerios Honey Nut 15.4oz"</em> and in another as
+        <em>"General Mills Honey Nut Cheerios Cereal, 15.4 ounce box."</em>
+        Neither string matching nor embedding similarity is sufficient on its
+        own: exact matching misses obvious pairs, and semantic similarity
+        happily matches products that differ only in the size or flavor that
+        actually distinguishes them. Comparing every product against every
+        other product is also quadratic, which doesn't survive contact with a
+        real catalog.
+      </p>
+
+      <h2>The approach</h2>
+      <p>
+        The pipeline runs in five stages, each one narrowing the problem so the
+        expensive step at the end sees as few pairs as possible.
+      </p>
+      <ul>
+        <li>
+          <strong>1 · Normalization.</strong> Product names, units, and package
+          sizes are canonicalized so downstream comparisons operate on
+          consistent text rather than on formatting noise.
+        </li>
+        <li>
+          <strong>2 · Category blocking.</strong> Candidate pairs are only
+          considered within compatible categories, which collapses the
+          all-pairs comparison down to a tractable search space.
+        </li>
+        <li>
+          <strong>3 · Hybrid candidate generation.</strong> FAISS vector
+          similarity over BAAI/bge-small-en-v1.5 embeddings runs alongside
+          TF-IDF lexical scoring, and the two ranked lists are merged with
+          <em>Reciprocal Rank Fusion</em>. Semantic search catches paraphrases;
+          lexical search catches brand names, SKUs, and sizes that embeddings
+          blur together. Fusing them yields high recall without giving up
+          precision on identifiers.
+        </li>
+        <li>
+          <strong>4 · Deterministic scoring.</strong> A weighted rule-based
+          score triages candidates into auto-accept, auto-reject, and a gray
+          band, so only genuinely ambiguous pairs need a closer look.
+        </li>
+        <li>
+          <strong>5 · LLM adjudication.</strong> An LLM decides the gray-band
+          cases only. Because the earlier stages do the filtering, the model is
+          invoked on a small fraction of the candidate set — which is why the
+          entire run cost roughly $0.41.
+        </li>
+      </ul>
+
+      <h2>Why it's built this way</h2>
+      <p>
+        The design principle is to spend compute in proportion to difficulty.
+        Cheap deterministic stages handle the easy majority of pairs, and the
+        expensive, non-deterministic stage handles only what the cheap stages
+        can't resolve. That ordering is what makes the pipeline both accurate
+        and nearly free to run — and it keeps the vast majority of decisions
+        reproducible and auditable rather than hidden inside a model.
+      </p>
+
+      <h2>Highlights</h2>
+      <ul>
+        <li>Five-stage pipeline: normalize → block → hybrid retrieval → score → adjudicate.</li>
+        <li>FAISS + TF-IDF fused with Reciprocal Rank Fusion over bge-small-en-v1.5 embeddings.</li>
+        <li>Auto-accept / auto-reject / gray-band triage to minimize manual review.</li>
+        <li><strong>12,721 matches</strong> produced for approximately <strong>$0.41</strong> in total compute.</li>
+      </ul>
+
+      <h2>Stack</h2>
+      <ul class="tag-row" aria-label="Full technology stack">
+        <li><span class="tag">Python</span></li>
+        <li><span class="tag">FAISS</span></li>
+        <li><span class="tag">TF-IDF</span></li>
+        <li><span class="tag">Reciprocal Rank Fusion</span></li>
+        <li><span class="tag">bge-small-en-v1.5</span></li>
+        <li><span class="tag">LLM adjudication</span></li>
+      </ul>
+
+      <a class="case-back" href="../index.html#projects">← Back to all projects</a>
+    </article>
+
+  </main>
+
+  <footer class="footer footer--light">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <span>© 2026 Aditya Pall</span>
+      <a href="../index.html">adityapall — home</a>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

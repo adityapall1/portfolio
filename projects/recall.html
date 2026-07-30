@@ -39,6 +39,7 @@
         <ul class="case-hero__facts">
           <li>Personal project</li>
           <li>Full stack + infrastructure</li>
+          <li><a href="https://tryrecall.net" target="_blank" rel="noopener">tryrecall.net ↗</a></li>
           <li><a href="https://github.com/adityapall1" target="_blank" rel="noopener">github.com/adityapall1 ↗</a></li>
         </ul>
       </div>
@@ -67,14 +68,26 @@
           <strong>Hybrid retrieval, not just vectors.</strong> Memories are
           embedded with Voyage AI and stored in Postgres via pgvector, but
           semantic similarity alone misses exact identifiers and names. Recall
-          runs vector search and keyword full-text search side by side, then
+          runs vector search and Postgres full-text search side by side, then
           fuses the ranked lists with <em>Reciprocal Rank Fusion (RRF)</em> so
-          both kinds of relevance count.
+          both kinds of relevance count. Notes are chunked before embedding, so
+          retrieval can match a specific passage while still returning the
+          parent note for context.
         </li>
         <li>
           <strong>Multi-user from day one.</strong> OAuth sign-in with GitHub
-          and Google, with sessions carried by EdDSA-signed JWTs, so every
-          memory is scoped to its owner rather than to one global store.
+          and Google via Auth.js, with sessions carried by EdDSA-signed JWTs,
+          so every memory is scoped to its owner rather than to one global
+          store — and per-user isolation is enforced at the API layer, not just
+          in the UI.
+        </li>
+        <li>
+          <strong>Reachable from anywhere an agent runs.</strong> The knowledge
+          base is exposed to LLM clients such as Claude Desktop and Cursor
+          through a Streamable HTTP <strong>MCP server</strong>, and to the
+          terminal through a Typer CLI. Both authenticate with personal access
+          tokens, so the same store is available from an editor, a chat client,
+          or a shell script.
         </li>
         <li>
           <strong>Real infrastructure, not a demo.</strong> The service is
@@ -154,19 +167,31 @@
         </svg>
       </div>
       <ul>
-        <li><strong>API:</strong> FastAPI, containerized and running on AWS ECS Fargate (ARM64 for better price/performance), behind an Application Load Balancer with HTTPS.</li>
+        <li><strong>API:</strong> async FastAPI — async SQLAlchemy over asyncpg — containerized and running on AWS ECS Fargate (ARM64/Graviton for better price/performance), behind an Application Load Balancer with HTTPS via ACM.</li>
+        <li><strong>Network:</strong> a custom VPC, with secrets held in AWS Secrets Manager and logs and metrics in CloudWatch.</li>
         <li><strong>Storage:</strong> RDS Postgres with the pgvector extension — one database for both structured data and vector search.</li>
-        <li><strong>Cache:</strong> Valkey (Redis-compatible) for hot paths and session data.</li>
-        <li><strong>Frontend:</strong> Next.js dashboard deployed on Vercel.</li>
+        <li><strong>Cache:</strong> a self-hosted Valkey (Redis-compatible) sidecar for hot paths and session data.</li>
+        <li><strong>Interfaces:</strong> a Streamable HTTP MCP server for agents, a Typer CLI for the terminal, and a Next.js dashboard and landing page deployed on Vercel.</li>
         <li><strong>CI/CD:</strong> GitHub Actions authenticating to AWS with OIDC — deploys use short-lived federated credentials, so no AWS secrets live in the repo.</li>
       </ul>
+
+      <h2>Running it cheaply</h2>
+      <p>
+        Production-shaped infrastructure is easy to make expensive. Two choices
+        cut roughly <strong>$35/month</strong> out of the bill without giving up
+        the architecture: NAT-free networking, which removes the standing hourly
+        cost of a NAT gateway, and a self-hosted Valkey sidecar in place of
+        managed ElastiCache. ARM64 Graviton tasks on Fargate do the rest.
+      </p>
 
       <h2>Highlights</h2>
       <ul>
         <li>Hybrid semantic + keyword search fused with Reciprocal Rank Fusion.</li>
-        <li>Multi-user OAuth (GitHub &amp; Google) with EdDSA-signed JWT sessions.</li>
+        <li>Multi-user OAuth (GitHub &amp; Google) with EdDSA-signed JWT sessions and per-user isolation at the API layer.</li>
+        <li>Streamable HTTP MCP server plus a Typer CLI, both authenticated with personal access tokens.</li>
+        <li>Chunked embeddings with parent-note retrieval for granular matches with full context.</li>
         <li>Keyless deployments: GitHub Actions → AWS via OIDC federation.</li>
-        <li>ARM64 (Graviton) containers on Fargate for cost-efficient compute.</li>
+        <li>ARM64 (Graviton) containers on Fargate, ~$35/month saved through NAT-free networking and a self-hosted cache.</li>
         <li>Works with any MCP-compatible assistant, not one specific app.</li>
       </ul>
 
@@ -174,16 +199,22 @@
       <ul class="tag-row" aria-label="Full technology stack">
         <li><span class="tag">Python</span></li>
         <li><span class="tag">FastAPI</span></li>
+        <li><span class="tag">async SQLAlchemy + asyncpg</span></li>
         <li><span class="tag">PostgreSQL + pgvector</span></li>
         <li><span class="tag">Voyage AI embeddings</span></li>
         <li><span class="tag">Valkey (Redis)</span></li>
+        <li><span class="tag">Docker</span></li>
         <li><span class="tag">AWS ECS Fargate (ARM64)</span></li>
         <li><span class="tag">RDS</span></li>
-        <li><span class="tag">ALB / HTTPS</span></li>
+        <li><span class="tag">ALB / ACM HTTPS</span></li>
+        <li><span class="tag">Secrets Manager</span></li>
+        <li><span class="tag">CloudWatch</span></li>
         <li><span class="tag">GitHub Actions + OIDC</span></li>
         <li><span class="tag">Next.js</span></li>
         <li><span class="tag">Vercel</span></li>
+        <li><span class="tag">Auth.js (OAuth)</span></li>
         <li><span class="tag">MCP</span></li>
+        <li><span class="tag">Typer CLI</span></li>
       </ul>
 
       <a class="case-back" href="../index.html#projects">← Back to all projects</a>
