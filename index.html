@@ -36,10 +36,11 @@
       <div class="nav__inner">
         <a class="nav__brand" href="#top">Aditya Pall</a>
         <ul class="nav__links">
+          <li><a href="#education">Education</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#experience">Experience</a></li>
+          <li><a href="#leadership">Leadership</a></li>
           <li><a href="#skills">Skills</a></li>
-          <li><a href="#education">Education</a></li>
           <li><a href="#contact">Contact</a></li>
           <li>
             <a class="btn btn--primary btn--sm" href="resume.pdf" download
@@ -88,6 +89,61 @@
         </p>
       </header>
 
+      <section class="section" id="education">
+        <div class="container">
+          <p class="eyebrow">UW–Madison</p>
+          <h2 class="section-title">Education &amp; Honors</h2>
+
+          <div class="edu-card reveal">
+            <div class="edu-card__head">
+              <div>
+                <h3 class="edu-card__school">
+                  University of Wisconsin–Madison
+                </h3>
+                <p class="edu-card__degree">
+                  B.S. Computer Science &amp; Data Science
+                </p>
+              </div>
+
+              <dl class="edu-stats">
+                <div class="edu-stat">
+                  <dt>GPA</dt>
+                  <dd>3.95 / 4.0</dd>
+                </div>
+                <div class="edu-stat">
+                  <dt>Expected</dt>
+                  <dd>May 2028</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="edu-card__body">
+              <div class="edu-block">
+                <h4 class="edu-block__title">Relevant coursework</h4>
+                <ul class="tag-row">
+                  <li><span class="tag">Programming I–III</span></li>
+                  <li><span class="tag">Data Structures &amp; Algorithms</span></li>
+                  <li><span class="tag">Linear Algebra</span></li>
+                  <li><span class="tag">Discrete Mathematics</span></li>
+                  <li><span class="tag">Computer Architecture (RISC-V)</span></li>
+                  <li><span class="tag">Data Science Modeling</span></li>
+                  <li><span class="tag">Intro to Computer Engineering</span></li>
+                </ul>
+              </div>
+
+              <div class="edu-block">
+                <h4 class="edu-block__title">Honors</h4>
+                <ul class="honors">
+                  <li>Dean's List — Fall 2025 &amp; Spring 2026</li>
+                  <li>Marjorie E. Chapman Memorial Scholarship</li>
+                  <li>AP Scholar with Distinction</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="section" id="projects">
         <div class="container">
           <p class="eyebrow">Selected work</p>
@@ -105,12 +161,14 @@
                   semantic + keyword retrieval fused with Reciprocal Rank
                   Fusion, multi-user OAuth (GitHub &amp; Google) with
                   EdDSA-signed JWTs, and production AWS infrastructure deployed
-                  by keyless OIDC CI/CD.
+                  by keyless OIDC CI/CD. Reachable from any MCP client, from a
+                  Typer CLI, or from the web dashboard.
                 </p>
                 <ul class="tag-row" aria-label="Technologies used">
                   <li><span class="tag">FastAPI</span></li>
                   <li><span class="tag">pgvector</span></li>
                   <li><span class="tag">Voyage AI</span></li>
+                  <li><span class="tag">MCP</span></li>
                   <li><span class="tag">AWS ECS Fargate</span></li>
                   <li><span class="tag">RDS Postgres</span></li>
                   <li><span class="tag">Valkey</span></li>
@@ -119,6 +177,9 @@
                 </ul>
                 <div class="project-card__links">
                   <a href="projects/recall.html">Read the case study →</a>
+                  <a href="https://tryrecall.net" target="_blank" rel="noopener"
+                    >tryrecall.net ↗</a
+                  >
                   <a
                     href="https://github.com/adityapall1"
                     target="_blank"
@@ -404,6 +465,324 @@
               </div>
             </article>
 
+            <article class="project-card project-card--featured reveal">
+              <div>
+                <p class="project-card__label">Quantitative research</p>
+                <h3 class="project-card__title">
+                  Quantitative Backtesting Engine
+                </h3>
+                <p class="project-card__blurb">
+                  An event-driven backtester for NBA betting markets, built
+                  from scratch over 24,440 games and 19 seasons. Point-in-time
+                  data served through as-of queries makes lookahead bias
+                  structurally impossible; logistic and ridge models written by
+                  hand in NumPy are scored on calibration, not accuracy. The
+                  headline is a falsifiable negative result — both markets lost
+                  money out-of-sample, with bootstrap intervals entirely below
+                  zero.
+                </p>
+                <ul class="tag-row" aria-label="Technologies used">
+                  <li><span class="tag">Python</span></li>
+                  <li><span class="tag">NumPy</span></li>
+                  <li><span class="tag">SQLite</span></li>
+                  <li><span class="tag">Walk-forward validation</span></li>
+                  <li><span class="tag">Bootstrap CIs</span></li>
+                  <li><span class="tag">Fractional Kelly</span></li>
+                </ul>
+                <div class="project-card__links">
+                  <a href="projects/backtesting-engine.html"
+                    >Read the case study →</a
+                  >
+                </div>
+              </div>
+
+              <div class="project-card__diagram">
+                <svg
+                  viewBox="0 0 540 250"
+                  role="img"
+                  aria-label="Backtest pipeline: historical odds and box scores feed a point-in-time store; the store feeds an as-of feature builder, which feeds hand-written logistic and ridge models; model output is devigged and compared against the fair price to find edge; surviving bets are sized flat or by fractional Kelly and written to a walk-forward ledger scored on ROI, closing line value, drawdown and bootstrap confidence intervals."
+                  font-family="IBM Plex Mono, monospace"
+                >
+                  <title>Backtesting engine pipeline</title>
+                  <defs>
+                    <marker
+                      id="arrq"
+                      viewBox="0 0 8 8"
+                      refX="7"
+                      refY="4"
+                      markerWidth="6.5"
+                      markerHeight="6.5"
+                      orient="auto-start-reverse"
+                    >
+                      <path d="M0 0 L8 4 L0 8 z" fill="#8F8768" />
+                    </marker>
+                  </defs>
+
+                  <rect
+                    x="16"
+                    y="24"
+                    width="140"
+                    height="48"
+                    rx="6"
+                    fill="#FFFDF6"
+                    stroke="#DDD4BC"
+                  />
+                  <text
+                    x="86"
+                    y="45"
+                    text-anchor="middle"
+                    font-size="12"
+                    font-weight="500"
+                    fill="#211E16"
+                  >
+                    Sources
+                  </text>
+                  <text
+                    x="86"
+                    y="61"
+                    text-anchor="middle"
+                    font-size="9.5"
+                    fill="#6E6754"
+                  >
+                    odds · box scores
+                  </text>
+
+                  <line
+                    x1="160"
+                    y1="48"
+                    x2="196"
+                    y2="48"
+                    stroke="#8F8768"
+                    stroke-width="1.2"
+                    marker-end="url(#arrq)"
+                  />
+
+                  <rect
+                    x="200"
+                    y="24"
+                    width="148"
+                    height="48"
+                    rx="6"
+                    fill="#FFFDF6"
+                    stroke="#2843B0"
+                    stroke-width="1.5"
+                  />
+                  <text
+                    x="274"
+                    y="45"
+                    text-anchor="middle"
+                    font-size="12"
+                    font-weight="500"
+                    fill="#2843B0"
+                  >
+                    Point-in-time store
+                  </text>
+                  <text
+                    x="274"
+                    y="61"
+                    text-anchor="middle"
+                    font-size="9.5"
+                    fill="#6E6754"
+                  >
+                    as-of queries only
+                  </text>
+
+                  <line
+                    x1="352"
+                    y1="48"
+                    x2="388"
+                    y2="48"
+                    stroke="#8F8768"
+                    stroke-width="1.2"
+                    marker-end="url(#arrq)"
+                  />
+
+                  <rect
+                    x="392"
+                    y="24"
+                    width="132"
+                    height="48"
+                    rx="6"
+                    fill="#FFFDF6"
+                    stroke="#DDD4BC"
+                  />
+                  <text
+                    x="458"
+                    y="45"
+                    text-anchor="middle"
+                    font-size="12"
+                    font-weight="500"
+                    fill="#211E16"
+                  >
+                    Features
+                  </text>
+                  <text
+                    x="458"
+                    y="61"
+                    text-anchor="middle"
+                    font-size="9.5"
+                    fill="#6E6754"
+                  >
+                    no lookahead
+                  </text>
+
+                  <line
+                    x1="458"
+                    y1="72"
+                    x2="458"
+                    y2="114"
+                    stroke="#8F8768"
+                    stroke-width="1.2"
+                    marker-end="url(#arrq)"
+                  />
+
+                  <rect
+                    x="392"
+                    y="120"
+                    width="132"
+                    height="48"
+                    rx="6"
+                    fill="#FFFDF6"
+                    stroke="#DDD4BC"
+                  />
+                  <text
+                    x="458"
+                    y="141"
+                    text-anchor="middle"
+                    font-size="12"
+                    font-weight="500"
+                    fill="#211E16"
+                  >
+                    Models
+                  </text>
+                  <text
+                    x="458"
+                    y="157"
+                    text-anchor="middle"
+                    font-size="9.5"
+                    fill="#6E6754"
+                  >
+                    logistic · ridge
+                  </text>
+
+                  <line
+                    x1="388"
+                    y1="144"
+                    x2="352"
+                    y2="144"
+                    stroke="#8F8768"
+                    stroke-width="1.2"
+                    marker-end="url(#arrq)"
+                  />
+
+                  <rect
+                    x="200"
+                    y="120"
+                    width="148"
+                    height="48"
+                    rx="6"
+                    fill="#FFFDF6"
+                    stroke="#DDD4BC"
+                  />
+                  <text
+                    x="274"
+                    y="141"
+                    text-anchor="middle"
+                    font-size="12"
+                    font-weight="500"
+                    fill="#211E16"
+                  >
+                    Devig + edge
+                  </text>
+                  <text
+                    x="274"
+                    y="157"
+                    text-anchor="middle"
+                    font-size="9.5"
+                    fill="#6E6754"
+                  >
+                    fair price vs. model
+                  </text>
+
+                  <line
+                    x1="196"
+                    y1="144"
+                    x2="160"
+                    y2="144"
+                    stroke="#8F8768"
+                    stroke-width="1.2"
+                    marker-end="url(#arrq)"
+                  />
+
+                  <rect
+                    x="16"
+                    y="120"
+                    width="140"
+                    height="48"
+                    rx="6"
+                    fill="#FFFDF6"
+                    stroke="#DDD4BC"
+                  />
+                  <text
+                    x="86"
+                    y="141"
+                    text-anchor="middle"
+                    font-size="12"
+                    font-weight="500"
+                    fill="#211E16"
+                  >
+                    Sizing
+                  </text>
+                  <text
+                    x="86"
+                    y="157"
+                    text-anchor="middle"
+                    font-size="9.5"
+                    fill="#6E6754"
+                  >
+                    flat · capped Kelly
+                  </text>
+
+                  <path
+                    d="M 86 168 V 214 H 134"
+                    fill="none"
+                    stroke="#8F8768"
+                    stroke-width="1.2"
+                    marker-end="url(#arrq)"
+                  />
+
+                  <rect
+                    x="140"
+                    y="192"
+                    width="284"
+                    height="46"
+                    rx="6"
+                    fill="#FFFDF6"
+                    stroke="#DDD4BC"
+                  />
+                  <text
+                    x="282"
+                    y="212"
+                    text-anchor="middle"
+                    font-size="12"
+                    font-weight="500"
+                    fill="#211E16"
+                  >
+                    Walk-forward ledger
+                  </text>
+                  <text
+                    x="282"
+                    y="228"
+                    text-anchor="middle"
+                    font-size="9.5"
+                    fill="#6E6754"
+                  >
+                    ROI · CLV · drawdown · bootstrap CI
+                  </text>
+                </svg>
+              </div>
+            </article>
+
             <article class="project-card reveal">
               <p class="project-card__label">Desktop app</p>
               <h3 class="project-card__title">AI File Explorer</h3>
@@ -412,7 +791,8 @@
                 it's named. An Electron + React desktop app with LLM-assisted
                 hybrid search: FlexSearch keyword indexing fused with LanceDB
                 vector search over BAAI/bge-base-en-v1.5 embeddings — all
-                running locally on your machine.
+                running locally on your machine, alongside a real-time
+                file-statistics dashboard.
               </p>
               <ul class="tag-row" aria-label="Technologies used">
                 <li><span class="tag">Electron</span></li>
@@ -433,14 +813,40 @@
             </article>
 
             <article class="project-card reveal">
+              <p class="project-card__label">Data pipeline</p>
+              <h3 class="project-card__title">
+                Grocery Product-Matching Pipeline
+              </h3>
+              <p class="project-card__blurb">
+                Two catalogs describing the same groceries in incompatible
+                ways. A five-stage entity-matching pipeline — normalize, block
+                by category, generate candidates with FAISS + TF-IDF fused by
+                RRF, score deterministically, then send only the gray band to
+                an LLM — reconciled them into 12,721 matches for about $0.41 of
+                compute.
+              </p>
+              <ul class="tag-row" aria-label="Technologies used">
+                <li><span class="tag">Python</span></li>
+                <li><span class="tag">FAISS</span></li>
+                <li><span class="tag">TF-IDF</span></li>
+                <li><span class="tag">RRF</span></li>
+                <li><span class="tag">LLM adjudication</span></li>
+              </ul>
+              <div class="project-card__links">
+                <a href="projects/product-matching.html">Read more →</a>
+              </div>
+            </article>
+
+            <article class="project-card reveal">
               <p class="project-card__label">Team project</p>
               <h3 class="project-card__title">Local Loop</h3>
               <p class="project-card__blurb">
                 Campus happenings live in group chats and paper flyers, so most
                 students miss them. Local Loop is a React + Google Maps API +
                 Tailwind community app for map-based discovery of events and
-                places around campus — presented at MadCoders' end-of-year
-                symposium.
+                places around campus, with quick posting, filtered study-spot
+                search, and real-time issue reporting — presented to judges at
+                MadCoders' end-of-year symposium.
               </p>
               <ul class="tag-row" aria-label="Technologies used">
                 <li><span class="tag">React</span></li>
@@ -456,6 +862,27 @@
                   rel="noopener"
                   >Live site ↗</a
                 >
+              </div>
+            </article>
+
+            <article class="project-card reveal">
+              <p class="project-card__label">Academic project</p>
+              <h3 class="project-card__title">European Rail Navigator</h3>
+              <p class="project-card__blurb">
+                A JavaFX rail routing app that computes shortest paths across
+                the European network with Dijkstra's algorithm — running on a
+                graph and a hash-table map both written from scratch rather
+                than pulled from the Java collections framework. Built for
+                CS400 and deployed to the CS department web server.
+              </p>
+              <ul class="tag-row" aria-label="Technologies used">
+                <li><span class="tag">Java</span></li>
+                <li><span class="tag">JavaFX</span></li>
+                <li><span class="tag">Dijkstra's algorithm</span></li>
+                <li><span class="tag">Custom hash table</span></li>
+              </ul>
+              <div class="project-card__links">
+                <a href="projects/rail-navigator.html">Read more →</a>
               </div>
             </article>
           </div>
@@ -477,44 +904,141 @@
                 <p class="xp-item__org">ZenZiee Corp · Remote</p>
                 <ul>
                   <li>
-                    Building SwiftUI interfaces for an NSF-funded app that helps
-                    teens manage anxiety.
+                    Lead frontend feature development in SwiftUI for an
+                    NSF-funded mobile app (NSF iCAP program) built to reduce
+                    anxiety and strengthen friendships among teens, driving
+                    architecture decisions and code review across the iOS team.
                   </li>
                   <li>
-                    Working on a small remote team shipping iterative releases
-                    of a mental-health product.
+                    Build mood-driven UI — dynamic profile avatars that reflect
+                    a user's selected mood, and a multi-option style-selection
+                    flow — using asset catalogs, layered ZStack layouts, and
+                    gradient overlays.
+                  </li>
+                  <li>
+                    Cut AWS spend through frontend architecture decisions:
+                    request batching, client-side caching, and reducing
+                    redundant API call volume.
+                  </li>
+                  <li>
+                    Refactor existing frontend structures and automate
+                    recurring processes to reduce engineering overhead.
+                  </li>
+                  <li>
+                    Run a feature-branch Git workflow across the team in Xcode
+                    and GitHub, and align iOS work with backend, infrastructure,
+                    and product priorities in weekly cross-team meetings.
                   </li>
                 </ul>
               </div>
             </article>
 
             <article class="xp-item reveal">
-              <p class="xp-item__dates">June 2024 - August 2024</p>
+              <p class="xp-item__dates">May 2024 — Aug 2024</p>
               <div>
                 <h3 class="xp-item__role">Data &amp; Software Intern</h3>
-                <p class="xp-item__org">Keystone Technologies</p>
+                <p class="xp-item__org">
+                  Keystone Technologies · St. Louis, MO
+                </p>
                 <ul>
                   <li>
-                    Led a team of 3 interns on data-processing and
-                    query-optimization work.
+                    Led a team of 3 interns building and optimizing synthetic
+                    data generation pipelines over large relational datasets.
                   </li>
                   <li>
-                    Improved query performance by ~30% on datasets of 1M+ rows
-                    using Quicksort, Merge Sort, and T-SQL optimization.
+                    Achieved ~30% query performance gains on 1M+ row datasets
+                    by applying Quicksort and Merge Sort strategies alongside
+                    T-SQL query and index optimization.
+                  </li>
+                  <li>
+                    Delegated tasks, reviewed intern code, and tracked progress
+                    to keep the team aligned on deliverables.
+                  </li>
+                  <li>
+                    Documented pipeline logic and benchmarked the performance
+                    improvements for handoff to full-time engineers.
                   </li>
                 </ul>
               </div>
             </article>
 
             <article class="xp-item reveal">
-              <p class="xp-item__dates">Ongoing</p>
+              <p class="xp-item__dates">July 2024 — Present</p>
               <div>
-                <h3 class="xp-item__role">Math &amp; CS Tutor</h3>
-                <p class="xp-item__org">High School Tutors</p>
+                <h3 class="xp-item__role">Math &amp; Computer Science Tutor</h3>
+                <p class="xp-item__org">High School Tutors · Hybrid</p>
                 <ul>
                   <li>
-                    Tutor high-school students in mathematics and computer
-                    science fundamentals.
+                    Deliver one-on-one and small-group tutoring in mathematics
+                    and computer science with lesson plans tailored to each
+                    student.
+                  </li>
+                  <li>
+                    Break down algorithms, data structures, and math concepts
+                    for students at varying skill levels, often under time
+                    pressure.
+                  </li>
+                  <li>
+                    Track progress across sessions and adjust curricula to
+                    target weak areas.
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="leadership">
+        <div class="container">
+          <p class="eyebrow">Outside class</p>
+          <h2 class="section-title">Leadership &amp; Involvement</h2>
+
+          <div class="xp-list">
+            <article class="xp-item reveal">
+              <p class="xp-item__dates">2026 — 2027</p>
+              <div>
+                <h3 class="xp-item__role">Secretary</h3>
+                <p class="xp-item__org">
+                  MadCoders Executive Board · UW–Madison
+                </p>
+                <ul>
+                  <li>
+                    Elected to the executive board of MadCoders, a ~150-member
+                    competitive coding organization at UW–Madison.
+                  </li>
+                  <li>
+                    Own recordkeeping, internal communications, and member
+                    newsletters, and coordinate event logistics and venue
+                    booking across regular meetings and events.
+                  </li>
+                  <li>
+                    Set up and manage QR-code-based attendance tracking for
+                    events.
+                  </li>
+                  <li>
+                    Presented Local Loop to a panel of judges at the club's
+                    end-of-year symposium as a general member.
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="xp-item reveal">
+              <p class="xp-item__dates">2026</p>
+              <div>
+                <h3 class="xp-item__role">Hackathon</h3>
+                <p class="xp-item__org">
+                  Claude Builder Club Hackathon · UW–Madison
+                </p>
+                <ul>
+                  <li>
+                    Designed "First Move," a campus connection tool, during a
+                    Builder Club hackathon.
+                  </li>
+                  <li>
+                    Scoped, prototyped, and pitched the concept within the
+                    event timeframe.
                   </li>
                 </ul>
               </div>
@@ -533,10 +1057,14 @@
               <h3 class="skill-group__name">Languages</h3>
               <ul class="tag-row">
                 <li><span class="tag">Python</span></li>
+                <li><span class="tag">Java</span></li>
+                <li><span class="tag">C / C++</span></li>
                 <li><span class="tag">Swift</span></li>
                 <li><span class="tag">TypeScript</span></li>
                 <li><span class="tag">JavaScript</span></li>
+                <li><span class="tag">C#</span></li>
                 <li><span class="tag">SQL / T-SQL</span></li>
+                <li><span class="tag">RISC-V Assembly</span></li>
                 <li><span class="tag">HTML / CSS</span></li>
               </ul>
             </div>
@@ -550,17 +1078,23 @@
                 <li><span class="tag">SwiftUI</span></li>
                 <li><span class="tag">Electron</span></li>
                 <li><span class="tag">Tailwind CSS</span></li>
+                <li><span class="tag">JavaFX</span></li>
+                <li><span class="tag">NumPy</span></li>
               </ul>
             </div>
 
             <div class="skill-group reveal">
-              <h3 class="skill-group__name">Infra &amp; Cloud</h3>
+              <h3 class="skill-group__name">Infra &amp; Data</h3>
               <ul class="tag-row">
                 <li><span class="tag">AWS ECS Fargate</span></li>
                 <li><span class="tag">RDS Postgres</span></li>
                 <li><span class="tag">Docker</span></li>
                 <li><span class="tag">GitHub Actions (OIDC)</span></li>
                 <li><span class="tag">Redis / Valkey</span></li>
+                <li><span class="tag">SQLite</span></li>
+                <li><span class="tag">MongoDB</span></li>
+                <li><span class="tag">Supabase</span></li>
+                <li><span class="tag">Git</span></li>
                 <li><span class="tag">Vercel · Netlify</span></li>
               </ul>
             </div>
@@ -570,34 +1104,30 @@
               <ul class="tag-row">
                 <li><span class="tag">Embeddings (Voyage, BGE)</span></li>
                 <li>
-                  <span class="tag">Vector search (pgvector, LanceDB)</span>
+                  <span class="tag"
+                    >Vector search (pgvector, LanceDB, FAISS)</span
+                  >
                 </li>
                 <li><span class="tag">Hybrid retrieval / RRF</span></li>
+                <li><span class="tag">RAG</span></li>
                 <li><span class="tag">LLM integration</span></li>
                 <li><span class="tag">MCP servers</span></li>
+                <li><span class="tag">Vercel AI SDK</span></li>
               </ul>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <section class="section" id="education">
-        <div class="container">
-          <p class="eyebrow">UW–Madison</p>
-          <h2 class="section-title">Education &amp; Honors</h2>
-
-          <div class="edu-card reveal">
-            <h3 class="edu-card__school">University of Wisconsin–Madison</h3>
-            <p class="edu-card__degree">
-              B.S. Computer Science &amp; Data Science
-            </p>
-            <p class="edu-card__meta">GPA 3.95 / 4.0 · Expected May 2028</p>
-
-            <ul class="honors">
-              <li>Dean's List — Fall 2025 &amp; Spring 2026</li>
-              <li>Marjorie E. Chapman Memorial Scholarship</li>
-              <li>MadCoders — Secretary-elect, 2026–2027</li>
-            </ul>
+            <div class="skill-group reveal">
+              <h3 class="skill-group__name">Concepts</h3>
+              <ul class="tag-row">
+                <li><span class="tag">REST APIs</span></li>
+                <li><span class="tag">Data structures &amp; algorithms</span></li>
+                <li><span class="tag">OAuth &amp; JWT auth</span></li>
+                <li><span class="tag">CI/CD</span></li>
+                <li><span class="tag">Linux / Bash</span></li>
+                <li><span class="tag">OOP</span></li>
+                <li><span class="tag">Testing &amp; debugging</span></li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
