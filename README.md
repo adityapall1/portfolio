@@ -7,37 +7,47 @@ No framework, no build step — open `index.html` in a browser and it works.
 
 ```
 portfolio/
-├── index.html                    # main single-page site (all sections)
+├── index.html                     # main single-page site (all sections)
 ├── projects/
-│   ├── recall.html               # Recall case study (flagship)
-│   ├── ai-file-explorer.html     # AI File Explorer case study
-│   └── local-loop.html           # Local Loop case study
-├── css/style.css                 # all styling (colors/fonts at the top)
-├── js/main.js                    # scroll animations, nav highlight
-├── favicon.svg                   # browser-tab icon
-├── resume.pdf                    # ⚠ PLACEHOLDER — replace with your resume
+│   ├── recall.html                # Recall case study (flagship)
+│   ├── backtesting-engine.html    # Quantitative Backtesting Engine case study
+│   ├── ai-file-explorer.html      # AI File Explorer case study
+│   ├── product-matching.html      # Grocery Product-Matching Pipeline case study
+│   ├── local-loop.html            # Local Loop case study
+│   └── rail-navigator.html        # European Rail Navigator case study
+├── css/style.css                  # all styling (colors/fonts at the top)
+├── js/main.js                     # scroll animations, nav highlight
+├── favicon.svg                    # browser-tab icon
+├── master_resume.tex              # source of truth for site content
+├── resume.pdf                     # the downloadable resume
 └── README.md
 ```
 
-## Things to do before sharing the site
+## Keeping it in sync
 
-1. **Replace `resume.pdf`** with your real resume (keep the filename and all
-   the buttons keep working).
-2. **Certifications section** (`index.html`, search for `CERTIFICATIONS`):
-   the two cards are visible placeholders that say
-   `[Your certification name]`. Fill them in or delete the whole
-   `<section>` — don't ship the placeholders.
-3. **Recall GitHub link**: the card and case study currently point at
-   `github.com/adityapall1` (your profile). Search both files for `TODO`
-   and point the links at the actual repo when it's public.
+`master_resume.tex` is the content source of truth. When a project, role, or
+skill changes there, mirror it into `index.html` (card + section) and the
+matching page in `projects/`.
+
+Two things live on the site but *not* on the resume, so don't delete them
+when syncing:
+
+- the **Certifications** section (`index.html`, `id="certifications"`), and
+- the case-study prose in `projects/`, which is longer-form than any bullet.
+
+**Recall GitHub link**: the card and case study point at
+`github.com/adityapall1` (the profile). Point them at the actual repo when
+it's public.
 
 ## How to edit things
 
 ### Text / content
 
 Everything is plain HTML. Open `index.html` (or a file in `projects/`),
-find the section — each one is marked with a banner comment like
-`<!-- ===== PROJECTS ===== -->` — and edit the text in place.
+find the section by its `id` — in page order: `education`, `projects`,
+`experience`, `leadership`, `skills`, `certifications`, `contact` — and
+edit the text in place. The nav links are listed in the same order; keep
+the two in sync so the scroll-spy highlight tracks correctly.
 
 ### Colors and fonts
 
@@ -55,10 +65,15 @@ For a new case-study page, duplicate one of the files in `projects/`,
 rename it, and update its text — then point the card's
 "Read more →" link at it.
 
+Keep the half-width cards in even numbers: the grid is two columns, and
+the two `project-card--featured` cards (Recall, Backtesting Engine) each
+span the full width. An odd count leaves a gap in the last row.
+
 ### Add an experience entry
 
 Copy an `<article class="xp-item reveal">…</article>` block in the
-Experience section. Newest roles go first.
+Experience section. Newest roles go first. The Leadership section reuses
+the same `xp-item` markup.
 
 ### Animations
 
@@ -68,9 +83,15 @@ animations off everywhere, delete the `.reveal` rules in `style.css`
 (section 12) — the JS handles their absence gracefully. Visitors with
 "reduce motion" enabled in their OS never see the animations.
 
-### The architecture diagram
+### The architecture diagrams
 
-The Recall diagram is inline SVG (in `index.html` and
-`projects/recall.html` — two copies, so edit both). Labels are plain
-`<text>` elements; box positions are `x/y/width/height` on the
-`<rect>` elements.
+Two inline SVGs, each duplicated between `index.html` and its case-study
+page — edit both copies:
+
+- the Recall architecture diagram (`projects/recall.html`), marker id `arr`
+- the backtest pipeline diagram (`projects/backtesting-engine.html`),
+  marker id `arrq`
+
+Labels are plain `<text>` elements; box positions are `x/y/width/height`
+on the `<rect>` elements. The marker ids must stay unique on `index.html`,
+since both diagrams live on that page.
