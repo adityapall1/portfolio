@@ -1,0 +1,291 @@
+%-------------------------
+% Aditya Pall — Master Resume (multi-page pool version)
+% Based on Jake Gutierrez's Resume template (Jake's Resume)
+% Compile with pdflatex (uses fontawesome5 + glyphtounicode)
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+% \usepackage{fontawesome5}  % optional icons — enable on Overleaf/tectonic; left off for max portability
+\input{glyphtounicode}
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Aditya Pall} \\ \vspace{3pt}
+    \small
+    % (XXX) XXX-XXXX $|$   % add phone here if you want it
+    \href{mailto:apall@wisc.edu}{apall@wisc.edu} $|$
+    \href{https://linkedin.com/in/adityapall}{linkedin.com/in/adityapall} $|$
+    \href{https://github.com/adityapall1}{github.com/adityapall1} $|$
+    \href{https://adityapall.me}{adityapall.me} \\ \vspace{2pt}
+    St.\ Louis, MO $|$ US Permanent Resident
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University of Wisconsin--Madison}{Expected May 2028}
+      {B.S.\ in Computer Science \& Data Science \quad \textbf{GPA: 3.95/4.0}}{Madison, WI}
+      \resumeItemListStart
+        \resumeItem{\textbf{Relevant Coursework:} Programming I--III, Data Structures \& Algorithms, Linear Algebra, Discrete Mathematics, Computer Architecture (RISC-V Assembly), Data Science Modeling, Intro to Computer Engineering}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Java, Python, C++, JavaScript, C\#, Swift, Python, Java, C/C++, JavaScript/TypeScript, Swift, SQL (T-SQL), Visual Basic, RISC-V Assembly} \\ \vspace{2pt}
+     \textbf{Frameworks \& Tools}{: FastAPI, React, Next.js, SwiftUI, Electron, PostgreSQL (pgvector), Docker, AWS (ECS Fargate, RDS, ALB, Secrets Manager, CloudWatch), Redis/Valkey, Git, GitHub Actions, LanceDB, Vercel AI SDK, MongoDB, Supabase} \\ \vspace{2pt}
+     \textbf{Concepts}{: REST APIs, hybrid semantic search / RAG, Model Context Protocol (MCP), CI/CD, OAuth \& JWT auth, Linux/Bash, OOP, testing \& debugging}
+    }}
+ \end{itemize}
+ \vspace{-8pt}
+
+%-----------PROFESSIONAL EXPERIENCE-----------
+\section{Professional Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {ZenZiee Corp}{May 2026 -- Aug 2026}
+      {Software Engineer / iOS App Intern}{Remote}
+      \resumeItemListStart
+        \resumeItem{Lead frontend feature development in \textbf{SwiftUI} for an \textbf{NSF-funded} mobile app (NSF iCAP program) aimed at reducing anxiety and strengthening friendships among teens, driving architecture decisions and code review across the iOS team}
+        \resumeItem{Build mood-driven UI features, including dynamic profile avatars that reflect a user's selected mood and a multi-option style-selection flow, using asset catalogs, layered ZStack layouts, and gradient overlays}
+        \resumeItem{Translate cross-functional product and business requirements into concrete SwiftUI implementations in coordination with the backend and AWS engineering teams}
+        \resumeItem{Refactor and optimize existing frontend code structures, automating recurring processes to reduce engineering overhead}
+        \resumeItem{Reduce \textbf{AWS} costs through frontend architecture decisions such as request batching, client-side caching, and lowering redundant API call volume}
+        \resumeItem{Manage a feature-branch \textbf{Git} workflow across the team in Xcode and GitHub, handling branch isolation, code review, \texttt{.gitignore} hygiene, and clean commit history}
+        \resumeItem{Align iOS work with backend, infrastructure, and product priorities in weekly cross-team coordination meetings}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Keystone Technologies}{May 2024 -- Aug 2024}
+      {Data \& Software Intern}{St.\ Louis, MO}
+      \resumeItemListStart
+        \resumeItem{Led a team of 3 interns building and optimizing synthetic data generation pipelines over large relational datasets}
+        \resumeItem{Achieved $\sim$30\% query performance gains on 1M+ row datasets by applying \textbf{Quicksort} and \textbf{Merge Sort} strategies alongside \textbf{T-SQL} query and index optimization}
+        \resumeItem{Designed and tuned T-SQL queries, sorting routines, and indexing strategies to speed up analytical workloads}
+        \resumeItem{Delegated tasks, reviewed intern code, and tracked progress to keep the team aligned on deliverables}
+        \resumeItem{Documented pipeline logic and benchmarked performance improvements for handoff to full-time engineers}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {High School Tutors}{July 2024 -- Present}
+      {Math \& Computer Science Tutor}{Hybrid}
+      \resumeItemListStart
+        \resumeItem{Deliver one-on-one and small-group tutoring in mathematics and computer science using custom lesson plans tailored to each student}
+        \resumeItem{Break down algorithms, data structures, and math concepts for students at varying skill levels, often under time pressure}
+        \resumeItem{Track individual student progress across sessions and adjust curricula to target weak areas}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+
+      \resumeProjectHeading
+          {\textbf{Recall} $|$ \emph{FastAPI, PostgreSQL/pgvector, AWS, Next.js, MCP, Docker}}{\href{https://tryrecall.net}{tryrecall.net}}
+          \resumeItemListStart
+            \resumeItem{Built a multi-user personal knowledge base with hybrid retrieval that fuses \textbf{pgvector} semantic search and Postgres full-text search via \textbf{Reciprocal Rank Fusion}}
+            \resumeItem{Implemented multi-user authentication with Auth.js (GitHub and Google OAuth) and \textbf{EdDSA-signed JWTs}, enforcing per-user data isolation at the API layer}
+            \resumeItem{Exposed the knowledge base to LLM agents (Claude Desktop, Cursor) through a Streamable HTTP \textbf{Model Context Protocol} server and a Typer CLI, both authenticated with personal access tokens}
+            \resumeItem{Designed and deployed production \textbf{AWS} infrastructure spanning a custom VPC, ECS Fargate on ARM64/Graviton, RDS Postgres, an ALB with HTTPS via ACM, Secrets Manager, and CloudWatch}
+            \resumeItem{Automated deployments with \textbf{GitHub Actions} using OIDC federation, removing long-lived cloud credentials from CI}
+            \resumeItem{Cut $\sim$\$35/month in cloud spend through NAT-free networking and a self-hosted Valkey sidecar in place of managed ElastiCache}
+            \resumeItem{Built the async backend on FastAPI with async SQLAlchemy and asyncpg, generating embeddings with Voyage AI and chunking notes for granular parent-note retrieval}
+            \resumeItem{Shipped a Next.js frontend on Vercel with a public landing page at tryrecall.net}
+          \resumeItemListEnd
+          
+     \resumeProjectHeading
+          {\textbf{Quantitative Backtesting Engine --- NBA Betting Strategies} $|$ \emph{Python, NumPy, SQLite}}{}
+          \resumeItemListStart
+            \resumeItem{Built an event-driven backtesting engine from scratch (no frameworks) to evaluate NBA spread, total, and moneyline strategies across 24,440 games and 19 seasons of historical odds (2008--2026), mirroring a systematic quant research pipeline with point-in-time data, out-of-sample validation, and probability-calibrated signals}
+            \resumeItem{Engineered a \textbf{point-in-time} data store serving every price through a single as-of query over append-only snapshots, enforcing lookahead-bias prevention structurally by placing final scores behind a settlement-only interface the bet-decision code cannot reach}
+            \resumeItem{Implemented \textbf{logistic-regression} (win probability) and \textbf{ridge-regression} (point margin and game total) models by hand in NumPy, converting point forecasts into cover and over probabilities through a hand-rolled normal CDF, and evaluated on \textbf{Brier score} and reliability curves rather than raw accuracy, since downstream bet sizing depends on calibrated probabilities}
+            \resumeItem{Wrote a \textbf{devigging} module that strips sportsbook margin from both sides of a market to recover implied fair probability (analogous to removing the bid-ask spread for fair mid-price), placing bets only where model edge cleared a noise threshold}
+            \resumeItem{Validated with expanding-window \textbf{walk-forward} across 17 test seasons, retraining at each step and refitting the edge threshold on prior seasons only, then touching the final holdout once after locking all parameters for a genuine out-of-sample record}
+            \resumeItem{Reported a \textbf{falsifiable negative result}: on the single-shot holdout season both markets returned negative ROI with 90\% bootstrap intervals entirely below zero ($-$5.64\% on 923 spread bets, $-$8.61\% on 954 totals), evidence that the NBA closing line is efficient against public box-score information}
+            \resumeItem{Benchmarked the model \textbf{head-to-head against the closing line} on RMSE and log loss, then regressed realized outcomes on both forecasts with standard errors from \textbf{Newton's method}, isolating how much information the model added on top of the market price}
+            \resumeItem{Bounded the value of information the model could never actually have by building a deliberately-lookahead \textbf{oracle feature}, establishing that perfect foreknowledge of nightly player availability would still fall 0.08 points short of the 0.74 needed to break even}
+            \resumeItem{Built a full metrics suite by hand --- ROI vs.\ break-even, closing line value, a Sharpe-like ratio, max drawdown, and \textbf{bootstrap confidence intervals} --- plus a data-integrity guard layer (duplicate detection, snapshot checks, per-season sanity bounds) that surfaced a corrupted final score in the source feed}
+            \resumeItem{Derived player-availability features from 513K player-game rows ingested from the NBA stats API, replacing a per-game scan with a \textbf{binary-search as-of lookup} that cut feature construction from 328s to 2.2s per season (150$\times$)}
+            \resumeItem{Vectorized a \textbf{bootstrap resampler} from 3.4 minutes to 9 seconds (23$\times$) by recognizing both statistics as ratios of per-bet sums and drawing 10,000 resample indices in blocked NumPy passes, cutting full-run time from 7 minutes to 2}
+            \resumeItem{Added capped \textbf{fractional Kelly} position sizing alongside flat staking, graded against the same trained model each season so sizing rules are compared on identical signals rather than across separate runs}
+            \resumeItem{Extended the engine to live forward \textbf{paper trading} through the identical decision path as the backtest, writing live bookmaker prices into the same point-in-time store and asserting in tests that both paths produce identical ledgers}
+            \resumeItem{Wrote an end-to-end \textbf{test suite over a synthetic fixture} with known team strengths, asserting as-of queries, devigging, settlement, Kelly caps, and a sign-convention check requiring the fixture's near-oracle line to beat the model}
+            \resumeItem{Cross-checked the hand-written logistic regression against scikit-learn (mean absolute probability difference 0.0012, correlation 1.0000) and skipped Platt scaling after reliability curves showed no material miscalibration}
+            \resumeItem{Tested the market itself for exploitable structural bias with no model involved, measuring \textbf{favorite-longshot bias} across underdog buckets with bootstrap intervals and finding it monotone in the textbook direction but consistently smaller than the sportsbook's commission}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{AI File Explorer (Echo)} $|$ \emph{Electron, React, JavaScript, LanceDB, FlexSearch}}{\href{https://echoforfiles.com}{echoforfiles.com}}
+          \resumeItemListStart
+            \resumeItem{Built a desktop file explorer with \textbf{LLM-assisted} search and navigation backed by local vector databases, keeping all indexing on-device}
+            \resumeItem{Implemented hybrid semantic + keyword search combining FlexSearch lexical indexing with LanceDB vector retrieval, using \textbf{BAAI/bge-base-en-v1.5} embeddings to disambiguate similar file and folder names}
+            \resumeItem{Engineered a file-statistics dashboard with modern UI components that surfaces real-time analytics during file management}
+            \resumeItem{Designed a modular architecture separating the UI, search indexing, and embedding pipelines for maintainability}
+            \resumeItem{Streamlined UX flows to reduce clicks for common file operations}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Grocery Product-Matching Pipeline} $|$ \emph{Python, FAISS, TF-IDF, RRF, LLM adjudication}}{}
+          \resumeItemListStart
+            \resumeItem{Built a five-stage entity-matching pipeline (normalization, category blocking, hybrid candidate generation, deterministic scoring, LLM adjudication) to correlate products across two large, misaligned datasets}
+            \resumeItem{Combined \textbf{FAISS} vector similarity with TF-IDF lexical scoring via \textbf{Reciprocal Rank Fusion} and BAAI/bge-small-en-v1.5 embeddings to generate high-recall candidates}
+            \resumeItem{Applied deterministic weighted scoring with auto-accept, auto-reject, and gray-band triage to minimize manual review}
+            \resumeItem{Adjudicated ambiguous matches with an LLM, producing \textbf{12,721 matches} for $\sim$\$0.41 in total compute}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Local Loop} $|$ \emph{React, JavaScript, Google Maps API, Tailwind CSS, Netlify}}{}
+          \resumeItemListStart
+            \resumeItem{Built a map-based campus community platform for UW--Madison with an interactive \textbf{Google Maps} interface for discovering and reporting campus activity}
+            \resumeItem{Implemented quick post creation, filtered study-spot discovery, and real-time issue reporting}
+            \resumeItem{Styled a responsive interface with Tailwind CSS and deployed the app on Netlify}
+            \resumeItem{Presented the project to a panel of judges at the MadCoders end-of-year symposium}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{European Rail Navigator} $|$ \emph{Java, Dijkstra's Algorithm, JavaFX}}{Academic (CS400)}
+          \resumeItemListStart
+            \resumeItem{Built a European rail routing application that computes shortest paths with \textbf{Dijkstra's algorithm} over a graph backed by a custom hash-table map}
+            \resumeItem{Implemented the backing data structures (DijkstraGraph and HashtableMap) from scratch and integrated them behind a JavaFX interface}
+            \resumeItem{Deployed the finished application to the CS department web server}
+            \resumeItem{Performed peer code review and wrote unit tests for teammates' components}
+          \resumeItemListEnd
+
+    \resumeSubHeadingListEnd
+
+%-----------LEADERSHIP & INVOLVEMENT-----------
+\section{Leadership \& Involvement}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {MadCoders Executive Board --- UW--Madison}{2026 -- 2027}
+      {Secretary}{Madison, WI}
+      \resumeItemListStart
+        \resumeItem{Elected to the executive board of MadCoders, a $\sim$150-member competitive coding organization at UW--Madison}
+        \resumeItem{Own recordkeeping, internal communications, and member newsletters for the organization}
+        \resumeItem{Coordinate event logistics and venue booking across regular meetings and events}
+        \resumeItem{Set up and manage QR-code-based attendance tracking for events}
+        \resumeItem{Presented Local Loop to a panel of judges at the club's end-of-year symposium as a general member}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Claude Builder Club Hackathon}{2026}
+      {Participant}{UW--Madison}
+      \resumeItemListStart
+        \resumeItem{Designed ``First Move,'' a campus connection tool, during a Builder Club hackathon}
+        \resumeItem{Scoped, prototyped, and pitched the concept within the event timeframe}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------AWARDS & HONORS-----------
+\section{Awards \& Honors}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+        \textbf{Dean's List}, University of Wisconsin--Madison (Fall 2025, Spring 2026) \\ \vspace{2pt}
+        \textbf{Marjorie E.\ Chapman Memorial Scholarship} --- awarded for academic achievement \\ \vspace{2pt}
+        \textbf{AP Scholar with Distinction} --- sustained high performance across multiple AP examinations
+    }}
+ \end{itemize}
+
+%-------------------------------------------
+\end{document}
