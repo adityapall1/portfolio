@@ -431,33 +431,79 @@ li { margin-bottom: 0.4em; }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 28px 30px;
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  column-gap: 36px;
+}
+
+.edu-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
 }
 
 .edu-card__school { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
 
-.edu-card__degree { font-size: 16px; margin: 0 0 4px; }
+.edu-card__degree { font-size: 16px; margin: 0; }
 
-.edu-card__meta {
+.edu-stats {
+  display: flex;
+  gap: 30px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.edu-stat dt {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.edu-stat dd {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
   margin: 0;
 }
 
-.honors {
-  grid-column: 2;
-  grid-row: 1 / span 3;
-  border-left: 1px solid var(--line);
-  padding-left: 32px;
+.edu-card__body {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1.35fr 1fr;
+  padding-top: 22px;
+}
+
+.edu-block:first-child { padding-right: 34px; }
+
+.edu-block + .edu-block {
+  border-left: 1px solid var(--line);
+  padding-left: 34px;
+}
+
+.edu-block__title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 13px;
+}
+
+.edu-block .tag-row { margin-top: 0; }
+
+.honors {
+  display: grid;
   gap: 9px;
-  align-content: center;
   list-style: none;
   margin: 0;
+  padding: 0;
 }
 .honors li {
   padding-left: 18px;
@@ -659,14 +705,19 @@ li { margin-bottom: 0.4em; }
   }
   .skill-group__name { padding-top: 0; }
 
-  .edu-card { grid-template-columns: 1fr; }
-  .honors {
-    grid-column: 1;
-    grid-row: auto;
+  .edu-card__body { grid-template-columns: 1fr; }
+
+  .edu-block:first-child { padding-right: 0; }
+
+  .edu-block + .edu-block {
     border-left: none;
     padding-left: 0;
-    margin-top: 20px;
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    margin-top: 22px;
   }
+
+  .edu-stats { gap: 24px; }
 
   .xp-item {
     grid-template-columns: 1fr;
