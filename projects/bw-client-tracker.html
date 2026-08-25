@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>BW Client Tracker — Aditya Pall</title>
+    <meta
+      name="description"
+      content="BW Client Tracker: a staffing allocation tool for an engineering design firm, built by Aditya Pall in Next.js and TypeScript around a single data seam and derived-never-stored numbers."
+    />
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <div class="nav__inner">
+        <a class="nav__brand" href="../index.html">Aditya Pall</a>
+        <ul class="nav__links">
+          <li><a href="../index.html#projects">← All projects</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main>
+      <header class="case-hero">
+        <div class="container container--narrow">
+          <p class="eyebrow">Case study · Internal tool</p>
+          <h1 class="case-hero__title">BW Client Tracker</h1>
+          <p class="case-hero__lede">
+            A staffing allocation tool for an engineering design firm. Project
+            managers own clients, each client gets a pool of hours per month,
+            and the owner assigns those hours to named people — so the screen
+            says at a glance what's unassigned, who's overloaded, and who's past
+            their monthly cap.
+          </p>
+          <ul class="case-hero__facts">
+            <li>Built at the request of a team at Barry-Wehmiller Design Group</li>
+            <li>Not an official BW product</li>
+            <li>Frontend and data layer complete · backend planned</li>
+          </ul>
+        </div>
+      </header>
+
+      <article class="case-body container container--narrow">
+        <h2>The problem</h2>
+        <p>
+          An engineering design firm sells hours. A client contracts for some
+          number of hours in a month, and the project manager who owns that
+          client has to spread those hours across engineers. Three questions
+          come up constantly: how many hours does each client still have
+          unassigned this month, how loaded is each person, and who is over
+          their monthly cap and needs to be pulled off something.
+        </p>
+        <p>
+          In a spreadsheet all three of those require manual math that goes
+          stale the moment somebody edits a cell. The tool exists so those three
+          numbers are always correct and always visible without anybody
+          computing anything.
+        </p>
+        <p>
+          This one didn't start as a portfolio idea. Someone at Barry-Wehmiller
+          Design Group — a firm doing packaging line and industrial systems work
+          — described a problem they actually have at work and asked whether I
+          could build it, so I did. Roughly 20 people at the firm are the
+          intended daily users.
+        </p>
+        <p class="project-card__note">
+          I built this independently, at their request. It is not an official
+          Barry-Wehmiller product, and I'm not affiliated with or employed by
+          the company.
+        </p>
+
+        <h2>The approach</h2>
+        <p>
+          Scale is small on purpose: roughly 10 clients and 10 to 20 people.
+          That constraint drove real decisions. The entire month fits on one
+          screen, so there's no pagination, no virtualization, and nothing
+          hidden behind tabs — the extra room goes to whitespace and bigger
+          numbers instead. It's desktop only, because these are people on large
+          monitors doing planning work, not phones.
+        </p>
+        <ul>
+          <li>
+            <strong>Everything derived is derived, never stored.</strong> Client
+            assigned hours, client open hours, person load, and the over-cap
+            flag are computed from the assignments every time they're needed, by
+            pure functions in <code>lib/derive.ts</code>. Storing any of them
+            would invite them drifting out of sync with the records they come
+            from — which is exactly the spreadsheet failure mode the tool is
+            replacing.
+          </li>
+          <li>
+            <strong>One seam for all data access.</strong> Every read and write
+            goes through <code>lib/data/index.ts</code>. No component imports
+            fixtures directly, ever.
+          </li>
+          <li>
+            <strong>Permissions as pure shared functions.</strong> Five
+            functions in <code>lib/permissions.ts</code>, no React and no
+            component imports, so the API routes can later import the exact same
+            functions.
+          </li>
+          <li>
+            <strong>Snapshot undo instead of inverse operations.</strong> The
+            stack holds state from before each write rather than hand-written
+            un-writes.
+          </li>
+          <li>
+            <strong>One meaning for red.</strong> Red appears for exactly one
+            condition across the entire app — a person over their monthly cap —
+            so a red thing on screen always means the same thing.
+          </li>
+        </ul>
+
+        <h2>Architecture</h2>
+        <div class="project-card__diagram">
+          <svg
+            viewBox="0 0 540 250"
+            role="img"
+            aria-label="Data architecture: the workspace UI reads and writes only through lib/data/index.ts, a single async seam that validates with Zod schemas and enforces the shared permission functions; today that seam resolves against in-memory fixtures and a store, and the planned backend replaces it with Next.js route handlers over Supabase with row-level security, without any call site changing."
+            font-family="IBM Plex Mono, monospace"
+          >
+            <title>BW Client Tracker data architecture</title>
+            <defs>
+              <marker
+                id="arrbw"
+                viewBox="0 0 8 8"
+                refX="7"
+                refY="4"
+                markerWidth="6.5"
+                markerHeight="6.5"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0 L8 4 L0 8 z" fill="#8F8768" />
+              </marker>
+            </defs>
+
+            <rect
+              x="186"
+              y="12"
+              width="168"
+              height="46"
+              rx="6"
+              fill="#FFFDF6"
+              stroke="#DDD4BC"
+            />
+            <text
+              x="270"
+              y="32"
+              text-anchor="middle"
+              font-size="12"
+              font-weight="500"
+              fill="#211E16"
+            >
+              Workspace UI
+            </text>
+            <text
+              x="270"
+              y="48"
+              text-anchor="middle"
+              font-size="9.5"
+              fill="#6E6754"
+            >
+              components · providers
+            </text>
+
+            <line
+              x1="270"
+              y1="62"
+              x2="270"
+              y2="84"
+              stroke="#8F8768"
+              stroke-width="1.2"
+              marker-end="url(#arrbw)"
+            />
+
+            <rect
+              x="6"
+              y="90"
+              width="124"
+              height="46"
+              rx="6"
+              fill="#FFFDF6"
+              stroke="#DDD4BC"
+            />
+            <text
+              x="68"
+              y="110"
+              text-anchor="middle"
+              font-size="11"
+              font-weight="500"
+              fill="#211E16"
+            >
+              permissions.ts
+            </text>
+            <text
+              x="68"
+              y="126"
+              text-anchor="middle"
+              font-size="9.5"
+              fill="#6E6754"
+            >
+              pure functions
+            </text>
+
+            <rect
+              x="150"
+              y="88"
+              width="240"
+              height="50"
+              rx="6"
+              fill="#FFFDF6"
+              stroke="#2843B0"
+              stroke-width="1.5"
+            />
+            <text
+              x="270"
+              y="110"
+              text-anchor="middle"
+              font-size="12.5"
+              font-weight="500"
+              fill="#2843B0"
+            >
+              lib/data/index.ts
+            </text>
+            <text
+              x="270"
+              y="126"
+              text-anchor="middle"
+              font-size="9.5"
+              fill="#6E6754"
+            >
+              the seam · every read and write
+            </text>
+
+            <rect
+              x="410"
+              y="90"
+              width="124"
+              height="46"
+              rx="6"
+              fill="#FFFDF6"
+              stroke="#DDD4BC"
+            />
+            <text
+              x="472"
+              y="110"
+              text-anchor="middle"
+              font-size="11"
+              font-weight="500"
+              fill="#211E16"
+            >
+              schemas.ts
+            </text>
+            <text
+              x="472"
+              y="126"
+              text-anchor="middle"
+              font-size="9.5"
+              fill="#6E6754"
+            >
+              Zod validation
+            </text>
+
+            <line
+              x1="132"
+              y1="113"
+              x2="144"
+              y2="113"
+              stroke="#8F8768"
+              stroke-width="1.2"
+              marker-end="url(#arrbw)"
+            />
+            <line
+              x1="408"
+              y1="113"
+              x2="396"
+              y2="113"
+              stroke="#8F8768"
+              stroke-width="1.2"
+              marker-end="url(#arrbw)"
+            />
+
+            <line
+              x1="270"
+              y1="142"
+              x2="270"
+              y2="160"
+              stroke="#8F8768"
+              stroke-width="1.2"
+            />
+            <line
+              x1="150"
+              y1="160"
+              x2="390"
+              y2="160"
+              stroke="#8F8768"
+              stroke-width="1.2"
+            />
+            <line
+              x1="150"
+              y1="160"
+              x2="150"
+              y2="178"
+              stroke="#8F8768"
+              stroke-width="1.2"
+              marker-end="url(#arrbw)"
+            />
+            <line
+              x1="390"
+              y1="160"
+              x2="390"
+              y2="178"
+              stroke="#8F8768"
+              stroke-width="1.2"
+              marker-end="url(#arrbw)"
+            />
+
+            <rect
+              x="64"
+              y="182"
+              width="172"
+              height="52"
+              rx="6"
+              fill="#FFFDF6"
+              stroke="#DDD4BC"
+            />
+            <text
+              x="150"
+              y="203"
+              text-anchor="middle"
+              font-size="11"
+              font-weight="500"
+              fill="#211E16"
+            >
+              fixtures · store
+            </text>
+            <text
+              x="150"
+              y="220"
+              text-anchor="middle"
+              font-size="9.5"
+              fill="#6E6754"
+            >
+              in-memory · today
+            </text>
+
+            <rect
+              x="304"
+              y="182"
+              width="172"
+              height="52"
+              rx="6"
+              fill="none"
+              stroke="#CDC5A9"
+              stroke-dasharray="5 5"
+            />
+            <text
+              x="390"
+              y="203"
+              text-anchor="middle"
+              font-size="11"
+              font-weight="500"
+              fill="#6E6754"
+            >
+              route handlers
+            </text>
+            <text
+              x="390"
+              y="220"
+              text-anchor="middle"
+              font-size="9.5"
+              fill="#8F8768"
+            >
+              Supabase · RLS · planned
+            </text>
+
+            <text
+              x="270"
+              y="247"
+              text-anchor="middle"
+              font-size="9.5"
+              fill="#8F8768"
+              letter-spacing="1"
+            >
+              same call sites either way
+            </text>
+          </svg>
+        </div>
+        <p>
+          <code>lib/data/index.ts</code> exports async functions returning
+          promises — <code>getClients(month)</code>,
+          <code>getAssignments(month)</code>,
+          <code>updateAssignment(id, hours)</code>, and about thirty more. Right
+          now they resolve against in-memory fixtures. When the API lands they
+          become <code>fetch('/api/…')</code> calls and not a single call site
+          changes. Four things make that swap actually cheap rather than
+          theoretically cheap:
+        </p>
+        <ul>
+          <li>
+            They're already async even though fixtures are synchronous, which
+            forced the loading and error states to get built in this pass rather
+            than retrofitted after the API exists. That retrofit is where this
+            kind of project usually rots.
+          </li>
+          <li>
+            They already validate through shared Zod schemas in
+            <code>lib/schemas.ts</code>, and the route handlers will import
+            those same schemas for request bodies.
+          </li>
+          <li>
+            They already enforce permissions through
+            <code>lib/permissions.ts</code>. One source of truth means the
+            server can't accept a request the UI hid the button for.
+          </li>
+          <li>
+            The acting person is set once via
+            <code>setActingPersonId</code> — the way a session cookie will
+            identify the caller later — rather than being threaded through every
+            write signature.
+          </li>
+        </ul>
+        <p>
+          There's a deliberate 120&nbsp;ms delay in the fixture layer so loading
+          states stay visible during development. Seven entities are stored —
+          <code>Person</code>, <code>ClientType</code>, <code>Client</code>,
+          <code>ClientMonth</code>, <code>Assignment</code>,
+          <code>TransferRequest</code>, <code>Notification</code> — and nothing
+          derived is among them.
+        </p>
+
+        <h2>Four month states</h2>
+        <p>
+          The visible window is the current month plus five ahead, with a
+          scrubber pinned to the bottom. A month is past (read-only, and hidden
+          from the scrubber until you scrub backward), current (editable),
+          future with a pool record (editable), or future without one — locked,
+          with an empty state prompting hour entry.
+        </p>
+        <p>
+          That last state is the one that matters. Client hours change month to
+          month, so a future month can't accept assignments until somebody has
+          actually entered that month's pool. The existence of a
+          <code>ClientMonth</code> record is what makes a month "set," so the
+          lock falls out of the data model instead of being a UI flag — it's
+          enforced in the data layer, not just by hiding buttons, and there's a
+          test proving it. Past months hide themselves until you scroll
+          backward, borrowed from the way iOS hides a search bar until you pull
+          down.
+        </p>
+
+        <h2>The filter algebra</h2>
+        <p>
+          There are three filter groups — clients, people, and type letters.
+          Defaults are OR inside a group and AND across groups, which is what
+          people expect. But every single joint is flippable: between two chips
+          in a group there's a small AND/OR button.
+        </p>
+        <p>
+          That's worth building because ANDing two people asks whether they're
+          on the <em>same</em> client, which is a completely different question
+          from whether either of them is on it — "these two work together"
+          versus "these two are busy." At both levels AND binds tighter than OR,
+          so a mixed run evaluates as an OR of ANDs in a single pass, the same
+          as it would anywhere else. Connectors are stored per group rather than
+          per position, so emptying a group out doesn't shift the operators on
+          the groups around it.
+        </p>
+        <p>
+          A <code>describeFilters</code> function renders the whole expression
+          back in plain English, and the export panel shows it under a "Reads
+          as" line, so nobody exports a file whose filter logic they misread.
+          Selected chips animate to the top of their group with a real FLIP
+          position animation.
+        </p>
+        <p>
+          The totals rail carries a related subtlety. Pool and Open always
+          reflect the full pools of the visible clients regardless of any person
+          filter, because a client's open hours don't change just because you
+          filtered by a person. When a person filter is on, a separate "Selected
+          people" line appears instead of quietly corrupting the main totals.
+        </p>
+
+        <h2>Ownership and permissions</h2>
+        <p>
+          Any signed-in user can create clients, and they own what they create.
+          A client has a name, a single-letter type, and a pool of hours for a
+          given month. <code>createdById</code> is immutable and never changes;
+          ownership is the only thing that moves, and it moves only when the
+          owner initiates a transfer and the recipient accepts it — both parties
+          see the pending state in the meantime, and accepting moves edit rights
+          without touching assignments.
+        </p>
+        <ul>
+          <li>
+            Admins and the client's owner can edit the client's name, type, and
+            pool, edit any assignment on it, and transfer ownership.
+          </li>
+          <li>
+            Everyone else can edit none of that —
+            <strong>including their own hours on that client</strong>. That row
+            is deliberate: the firm wanted allocation to be a single-owner
+            decision. A read-only row still renders fully legible; the only
+            thing that changes is that the owner's name gains weight.
+          </li>
+          <li>
+            Only admins can edit a monthly cap or grant admin. Two seeded admins
+            live in an <code>ADMIN_EMAILS</code> constant, compared lowercased,
+            because the real addresses are written with capitals and nobody
+            types them that way.
+          </li>
+        </ul>
+        <p>
+          Every person has a monthly hour cap, defaulting to 160; going over it
+          turns that person's bar red. Type letters come before labels, because
+          in practice the letters get used long before the firm agrees what they
+          stand for — clicking a letter opens a field to name it, naming is
+          firm-wide so every client on that letter picks it up at once, and an
+          unnamed letter takes whatever name arrives with it while a letter that
+          already has one keeps it. Anyone can name a type, because an
+          admin-only gate would leave most of the firm staring at letters nobody
+          was allowed to explain.
+        </p>
+
+        <h2>Undo that can't rot</h2>
+        <p>
+          Cmd+Z and Cmd+Shift+Z (Ctrl on Windows), plus the top two items in the
+          menu, which name what they'll reverse — "Undo change Maya Tran's
+          hours," not a bare "Undo."
+        </p>
+        <p>
+          The stack holds snapshots rather than hand-written inverse operations.
+          That was a deliberate call: inverses are where undo systems rot,
+          because every new write needs a matching un-write, and the day
+          somebody forgets one the stack quietly corrupts the data it's supposed
+          to protect. A snapshot can't drift from the operation it undoes
+          because it <em>is</em> the state from before it. Checkpoints get taken
+          inside each write after validation and the permission check but before
+          the first mutation, so a refused write never lands on the stack, and
+          the stack gets dropped when the acting person changes, so undo can
+          never reverse a write the permission model wouldn't have allowed.
+        </p>
+
+        <h2>Export that can't disagree with the screen</h2>
+        <p>
+          One row per assignment, respecting the active filters exactly as the
+          screen shows them — the rows come from the same view object the
+          workspace renders, so the file can't disagree with what was on screen.
+          CSV and Excel both, with columns for month, client, type letter and
+          label, owner, creator, client pool hours, person, person hours,
+          monthly cap, and whether they're over it.
+        </p>
+        <p>
+          The panel opens with a generated filename in an editable field and the
+          extension pinned beside it, so renaming can't produce something Excel
+          refuses to open. Whatever you type gets sanitized before it reaches
+          the download: path separators become hyphens, Windows reserved and
+          control characters get dropped, leading dots go, and length is capped.
+          Clearing the field falls back to the generated name instead of saving
+          a file called <code>.csv</code>.
+        </p>
+        <p class="project-card__note">
+          A footnote I'd rather be honest about than hide: the npm build of
+          SheetJS is 0.18.5 and carries advisories about parsing untrusted
+          spreadsheets. This app only ever writes spreadsheets and never reads
+          them, so those don't apply here. SheetJS's own CDN build is the
+          upgrade path if that ever changes.
+        </p>
+
+        <h2>Design</h2>
+        <p>
+          The visual reference was Robinhood, but for structure rather than
+          palette: mostly monochrome with one accent doing nearly all the
+          semantic work, numbers treated as the design — large tabular figures,
+          tightly tracked, right-aligned in columns, with weight signaling
+          importance before you read the value — and whitespace and hairline
+          dividers instead of boxing everything in cards.
+        </p>
+        <ul>
+          <li>
+            <strong>Tokens, not hardcoded values.</strong> Every color, radius,
+            spacing step, type size, and motion timing is a CSS custom property
+            in <code>globals.css</code>, mapped into Tailwind through
+            <code>@theme inline</code>. Light theme by default, dark as a
+            toggle, both designed rather than one being an inversion of the
+            other.
+          </li>
+          <li>
+            <strong>Color discipline.</strong> Bars are graphite by default.
+            Green appears only when a bar lands exactly on capacity and red only
+            past it, so a screen full of bars still reads at a glance instead of
+            turning into one solid block of color.
+          </li>
+          <li>
+            <strong>Motion with two registers.</strong> 170–240&nbsp;ms ease-out
+            for anything that simply changes state; a stiff, well-damped spring
+            for things that fly out of a surface. Every route is wrapped in
+            <code>MotionConfig reducedMotion="user"</code>, so
+            <code>prefers-reduced-motion</code> turns the filter reflow into an
+            instant reorder, drops the past-month slide, and stills the springs.
+          </li>
+          <li>
+            <strong>The navigation is a diamond.</strong> No wordmark, no row of
+            header icons — a diamond in the top left rotates on hover and drops
+            undo, redo, export, appearance, and whichever page you aren't
+            looking at. It's a real button underneath, so it opens on focus,
+            toggles on Enter or Space, walks its items with arrow keys, and
+            closes on Escape. A transparent bridge spans the gap between the
+            mark and the panel so crossing it doesn't count as leaving, and a
+            click on the mark opens rather than toggles, because a toggle would
+            close the menu the hover just opened.
+          </li>
+        </ul>
+
+        <h2>Testing and accessibility</h2>
+        <ul>
+          <li>
+            Vitest unit tests cover the derivations, permissions, month logic,
+            filters, export, the data layer, and the history stack.
+            <code>npm run test</code>, <code>npm run typecheck</code>, and
+            <code>npm run build</code> all run clean.
+          </li>
+          <li>
+            TypeScript strict with <code>noUncheckedIndexedAccess</code>, and no
+            <code>any</code> anywhere.
+          </li>
+          <li>
+            Visible focus everywhere; arrow keys move within a filter group,
+            step the month scrubber, walk the diamond menu, and increment hour
+            inputs. Hour inputs reject negatives and non-numbers at the input
+            layer, so bad values never reach state.
+          </li>
+          <li>
+            Cmd+Z and Cmd+Shift+Z are ignored while the caret is in a text
+            field, where they belong to the browser's own text undo.
+          </li>
+          <li>
+            A dev-only role switcher, gated behind
+            <code>NODE_ENV === 'development'</code>, moves the acting user
+            between an admin, a client owner, and someone assigned to clients
+            who owns none. Without auth, that's the only way to actually
+            exercise the permission model, and building it early saved a lot of
+            guessing.
+          </li>
+        </ul>
+
+        <h2>Where it's going</h2>
+        <p>
+          As of now the full frontend and data layer are built and working
+          against in-memory fixture data. There's no auth, no database, and no
+          email yet, and it isn't deployed. The architecture exists specifically
+          to make adding those cheap, and the plan is to have it actually used
+          by the firm rather than to stop at a screenshot.
+        </p>
+        <ul>
+          <li>
+            <code>lib/data/index.ts</code> becomes <code>fetch</code> calls to
+            Next.js route handlers. <code>lib/permissions.ts</code> and
+            <code>lib/schemas.ts</code> get imported by those handlers
+            unchanged, and no component moves.
+          </li>
+          <li>
+            Supabase (Postgres) with row-level security, so permissions are
+            enforced at the database as well as at the route.
+          </li>
+          <li>
+            Auth via email one-time code gated to the firm's domain, through a
+            custom SMTP provider. Email verification is required so nobody can
+            talk their way into a firm's staffing data, and everyone creates
+            their own account — no admin-created placeholder people.
+          </li>
+          <li>
+            The session-scoped undo stack gets paired with a server-side audit
+            log, since snapshot undo is a client convenience and an audit trail
+            is a different problem.
+          </li>
+          <li>Deployment on Vercel.</li>
+        </ul>
+
+        <h2>Stack</h2>
+        <ul class="tag-row" aria-label="Full technology stack">
+          <li><span class="tag">Next.js (App Router)</span></li>
+          <li><span class="tag">TypeScript (strict)</span></li>
+          <li><span class="tag">Tailwind CSS v4</span></li>
+          <li><span class="tag">Framer Motion</span></li>
+          <li><span class="tag">Zod v4</span></li>
+          <li><span class="tag">Vitest</span></li>
+          <li><span class="tag">SheetJS</span></li>
+          <li><span class="tag">Supabase (planned)</span></li>
+          <li><span class="tag">Vercel (planned)</span></li>
+        </ul>
+
+        <a class="case-back" href="../index.html#projects"
+          >← Back to all projects</a
+        >
+      </article>
+    </main>
+
+    <footer class="footer footer--light">
+      <div
+        class="container"
+        style="
+          display: flex;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 12px;
+        "
+      >
+        <span>© 2026 Aditya Pall</span>
+        <a href="../index.html">adityapall — home</a>
+      </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>
