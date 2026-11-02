@@ -491,6 +491,8 @@ li { margin-bottom: 0.4em; }
 
 .edu-block:first-child { padding-right: 34px; }
 
+.edu-block:only-child { grid-column: 1 / -1; padding-right: 0; }
+
 .edu-block + .edu-block {
   border-left: 1px solid var(--line);
   padding-left: 34px;
@@ -507,30 +509,6 @@ li { margin-bottom: 0.4em; }
 }
 
 .edu-block .tag-row { margin-top: 0; }
-
-.honors {
-  display: grid;
-  gap: 9px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.honors li {
-  padding-left: 18px;
-  position: relative;
-  margin: 0;
-}
-.honors li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.5em;
-  width: 7px;
-  height: 7px;
-  background: var(--accent-wash);
-  border: 1.5px solid var(--accent);
-  border-radius: 2px;
-}
 
 .cert-grid {
   display: grid;

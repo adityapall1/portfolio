@@ -67,7 +67,7 @@ rename it, and update its text — then point the card's
 "Read more →" link at it.
 
 Keep the half-width cards in even numbers: the grid is two columns, and
-the two `project-card--featured` cards (Recall, Backtesting Engine) each
+the three `project-card--featured` cards (Recall, Leash, Backtesting Engine) each
 span the full width. An odd count leaves a gap in the last row.
 
 ### Add an experience entry
@@ -86,16 +86,19 @@ animations off everywhere, delete the `.reveal` rules in `style.css`
 
 ### The architecture diagrams
 
-Four inline SVGs, each duplicated between `index.html` and its case-study
-page — edit both copies:
+Three inline SVGs are duplicated between `index.html` and their case-study
+pages, so edit both copies:
 
 - the Recall architecture diagram (`projects/recall.html`), marker id `arr`
 - the Leash architecture diagram (`projects/leash.html`), marker id `arrl`
 - the backtest pipeline diagram (`projects/backtesting-engine.html`),
   marker id `arrq`
-- the BW Client Tracker data diagram (`projects/bw-client-tracker.html`),
-  marker id `arrbw`
+
+The BW Client Tracker data diagram (marker id `arrbw`) lives only on
+`projects/bw-client-tracker.html`, since its card on `index.html` is
+half-width and has no diagram.
 
 Labels are plain `<text>` elements; box positions are `x/y/width/height`
 on the `<rect>` elements. The marker ids must stay unique on `index.html`,
-since all four diagrams live on that page.
+since the three featured diagrams share that page. Keep `arrbw` distinct
+too, in case the BW diagram moves back.
