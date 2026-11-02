@@ -10,11 +10,11 @@ portfolio/
 ├── index.html                     # main single-page site (all sections)
 ├── projects/
 │   ├── recall.html                # Recall case study (flagship)
+│   ├── leash.html                 # Leash case study
 │   ├── backtesting-engine.html    # Quantitative Backtesting Engine case study
 │   ├── bw-client-tracker.html     # BW Client Tracker case study
 │   ├── ai-file-explorer.html      # AI File Explorer case study
 │   ├── product-matching.html      # Grocery Product-Matching Pipeline case study
-│   ├── local-loop.html            # Local Loop case study
 │   └── rail-navigator.html        # European Rail Navigator case study
 ├── css/style.css                  # all styling (colors/fonts at the top)
 ├── js/main.js                     # scroll animations, nav highlight
@@ -86,10 +86,11 @@ animations off everywhere, delete the `.reveal` rules in `style.css`
 
 ### The architecture diagrams
 
-Three inline SVGs, each duplicated between `index.html` and its case-study
+Four inline SVGs, each duplicated between `index.html` and its case-study
 page — edit both copies:
 
 - the Recall architecture diagram (`projects/recall.html`), marker id `arr`
+- the Leash architecture diagram (`projects/leash.html`), marker id `arrl`
 - the backtest pipeline diagram (`projects/backtesting-engine.html`),
   marker id `arrq`
 - the BW Client Tracker data diagram (`projects/bw-client-tracker.html`),
@@ -97,4 +98,4 @@ page — edit both copies:
 
 Labels are plain `<text>` elements; box positions are `x/y/width/height`
 on the `<rect>` elements. The marker ids must stay unique on `index.html`,
-since all three diagrams live on that page.
+since all four diagrams live on that page.

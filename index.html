@@ -80,12 +80,14 @@
             rel="noopener"
             >LinkedIn</a
           >
-          <a class="btn btn--ghost" href="mailto:apall@wisc.edu">Email</a>
+          <a class="btn btn--ghost" href="mailto:adityapalluw@gmail.com"
+            >Email</a
+          >
         </div>
 
         <p class="hero__now">
           <span class="hero__now-dot" aria-hidden="true"></span>
-          Currently: SWE / iOS intern @ ZenZiee Corp &amp; building Recall
+          Currently: looking for Summer 2027 SWE internships
         </p>
       </header>
 
@@ -127,6 +129,11 @@
                   </li>
                   <li><span class="tag">Linear Algebra</span></li>
                   <li><span class="tag">Discrete Mathematics</span></li>
+                  <li>
+                    <span class="tag"
+                      >Machine Organization &amp; Programming (C)</span
+                    >
+                  </li>
                   <li>
                     <span class="tag">Computer Architecture (RISC-V)</span>
                   </li>
@@ -466,6 +473,345 @@
                     stroke-width="1.2"
                     stroke-dasharray="4 4"
                     marker-end="url(#arr)"
+                  />
+                </svg>
+              </div>
+            </article>
+
+            <article
+              class="project-card project-card--featured reveal"
+              id="leash"
+            >
+              <div>
+                <p class="project-card__label">Hackathon project</p>
+                <h3 class="project-card__title">Leash</h3>
+                <p class="project-card__blurb">
+                  AI shopping agents can spend real money now, and a confused or
+                  hijacked agent can buy something you never asked for. Leash is
+                  a payment-control layer that sits between the agent and your
+                  card. You approve a spending mandate once, and deterministic
+                  code checks every purchase against it before a single-use
+                  payment credential is issued. Agents plug in through an MCP
+                  server that has no tool for approving their own purchases.
+                  Built in 24 hours at Hack Midwest 2026 with a team of 3.
+                </p>
+                <ul class="tag-row" aria-label="Technologies used">
+                  <li><span class="tag">Python</span></li>
+                  <li><span class="tag">FastAPI</span></li>
+                  <li><span class="tag">MCP</span></li>
+                  <li><span class="tag">Strands Agents SDK</span></li>
+                  <li><span class="tag">Kubernetes</span></li>
+                  <li><span class="tag">Akamai Cloud</span></li>
+                </ul>
+                <div class="project-card__links">
+                  <a href="projects/leash.html">Read the case study →</a>
+                  <a
+                    href="https://github.com/adityapall1/leash"
+                    target="_blank"
+                    rel="noopener"
+                    >GitHub ↗</a
+                  >
+                </div>
+              </div>
+
+              <div class="project-card__diagram">
+                <svg
+                  viewBox="0 0 540 220"
+                  role="img"
+                  aria-label="Leash architecture: an AI agent built with Claude and Strands calls an MCP server with four tools, which forwards to a FastAPI backend; the backend runs a deterministic mandate check with no LLM, so a matching purchase gets a single-use card and anything else is blocked; a human approves mandates and controls the kill switch from a dashboard that talks to the backend; the MCP server and backend run on Kubernetes on Akamai LKE."
+                  font-family="IBM Plex Mono, monospace"
+                >
+                  <title>Leash system architecture</title>
+                  <defs>
+                    <marker
+                      id="arrl"
+                      viewBox="0 0 8 8"
+                      refX="7"
+                      refY="4"
+                      markerWidth="6.5"
+                      markerHeight="6.5"
+                      orient="auto-start-reverse"
+                    >
+                      <path d="M0 0 L8 4 L0 8 z" fill="#8F8768" />
+                    </marker>
+                  </defs>
+
+                  <rect
+                    x="192"
+                    y="6"
+                    width="344"
+                    height="204"
+                    rx="8"
+                    fill="none"
+                    stroke="#CDC5A9"
+                    stroke-dasharray="5 5"
+                  />
+                  <text
+                    x="524"
+                    y="22"
+                    text-anchor="end"
+                    font-size="10"
+                    fill="#8F8768"
+                    letter-spacing="2"
+                  >
+                    Akamai LKE · Kubernetes
+                  </text>
+
+                  <rect
+                    x="16"
+                    y="28"
+                    width="128"
+                    height="48"
+                    rx="6"
+                    fill="#FFFDF6"
+                    stroke="#DDD4BC"
+                  />
+                  <text
+                    x="80"
+                    y="49"
+                    text-anchor="middle"
+                    font-size="12"
+                    font-weight="500"
+                    fill="#211E16"
+                  >
+                    AI agent
+                  </text>
+                  <text
+                    x="80"
+                    y="65"
+                    text-anchor="middle"
+                    font-size="10"
+                    fill="#6E6754"
+                  >
+                    Claude · Strands
+                  </text>
+
+                  <rect
+                    x="208"
+                    y="28"
+                    width="128"
+                    height="48"
+                    rx="6"
+                    fill="#FFFDF6"
+                    stroke="#DDD4BC"
+                  />
+                  <text
+                    x="272"
+                    y="49"
+                    text-anchor="middle"
+                    font-size="12"
+                    font-weight="500"
+                    fill="#211E16"
+                  >
+                    MCP server
+                  </text>
+                  <text
+                    x="272"
+                    y="65"
+                    text-anchor="middle"
+                    font-size="10"
+                    fill="#6E6754"
+                  >
+                    4 tools
+                  </text>
+
+                  <rect
+                    x="384"
+                    y="28"
+                    width="140"
+                    height="48"
+                    rx="6"
+                    fill="#FFFDF6"
+                    stroke="#DDD4BC"
+                  />
+                  <text
+                    x="454"
+                    y="49"
+                    text-anchor="middle"
+                    font-size="12"
+                    font-weight="500"
+                    fill="#211E16"
+                  >
+                    FastAPI
+                  </text>
+                  <text
+                    x="454"
+                    y="65"
+                    text-anchor="middle"
+                    font-size="10"
+                    fill="#6E6754"
+                  >
+                    backend
+                  </text>
+
+                  <line
+                    x1="148"
+                    y1="52"
+                    x2="202"
+                    y2="52"
+                    stroke="#8F8768"
+                    stroke-width="1.2"
+                    marker-end="url(#arrl)"
+                  />
+                  <line
+                    x1="340"
+                    y1="52"
+                    x2="378"
+                    y2="52"
+                    stroke="#8F8768"
+                    stroke-width="1.2"
+                    marker-end="url(#arrl)"
+                  />
+
+                  <rect
+                    x="384"
+                    y="124"
+                    width="140"
+                    height="48"
+                    rx="6"
+                    fill="#FFFDF6"
+                    stroke="#2843B0"
+                    stroke-width="1.5"
+                  />
+                  <text
+                    x="454"
+                    y="145"
+                    text-anchor="middle"
+                    font-size="12"
+                    font-weight="500"
+                    fill="#2843B0"
+                  >
+                    Mandate check
+                  </text>
+                  <text
+                    x="454"
+                    y="161"
+                    text-anchor="middle"
+                    font-size="9.5"
+                    fill="#6E6754"
+                  >
+                    deterministic · no LLM
+                  </text>
+
+                  <line
+                    x1="470"
+                    y1="76"
+                    x2="470"
+                    y2="118"
+                    stroke="#8F8768"
+                    stroke-width="1.2"
+                    marker-end="url(#arrl)"
+                  />
+
+                  <rect
+                    x="216"
+                    y="108"
+                    width="136"
+                    height="40"
+                    rx="6"
+                    fill="#FFFDF6"
+                    stroke="#DDD4BC"
+                  />
+                  <text
+                    x="284"
+                    y="125"
+                    text-anchor="middle"
+                    font-size="11"
+                    font-weight="500"
+                    fill="#211E16"
+                  >
+                    Single-use card
+                  </text>
+                  <text
+                    x="284"
+                    y="140"
+                    text-anchor="middle"
+                    font-size="9.5"
+                    fill="#6E6754"
+                  >
+                    match
+                  </text>
+
+                  <rect
+                    x="216"
+                    y="160"
+                    width="136"
+                    height="40"
+                    rx="6"
+                    fill="none"
+                    stroke="#CDC5A9"
+                    stroke-dasharray="5 5"
+                  />
+                  <text
+                    x="284"
+                    y="177"
+                    text-anchor="middle"
+                    font-size="11"
+                    font-weight="500"
+                    fill="#6E6754"
+                  >
+                    Blocked
+                  </text>
+                  <text
+                    x="284"
+                    y="192"
+                    text-anchor="middle"
+                    font-size="9.5"
+                    fill="#8F8768"
+                  >
+                    no match
+                  </text>
+
+                  <path
+                    d="M 380 148 H 368 V 128 H 358"
+                    fill="none"
+                    stroke="#8F8768"
+                    stroke-width="1.2"
+                    marker-end="url(#arrl)"
+                  />
+                  <path
+                    d="M 368 148 V 180 H 358"
+                    fill="none"
+                    stroke="#8F8768"
+                    stroke-width="1.2"
+                    marker-end="url(#arrl)"
+                  />
+
+                  <rect
+                    x="16"
+                    y="124"
+                    width="128"
+                    height="48"
+                    rx="6"
+                    fill="#FFFDF6"
+                    stroke="#DDD4BC"
+                  />
+                  <text
+                    x="80"
+                    y="145"
+                    text-anchor="middle"
+                    font-size="12"
+                    font-weight="500"
+                    fill="#211E16"
+                  >
+                    Dashboard
+                  </text>
+                  <text
+                    x="80"
+                    y="161"
+                    text-anchor="middle"
+                    font-size="9.5"
+                    fill="#6E6754"
+                  >
+                    approve · kill switch
+                  </text>
+
+                  <path
+                    d="M 80 124 V 98 H 416 V 82"
+                    fill="none"
+                    stroke="#8F8768"
+                    stroke-width="1.2"
+                    marker-end="url(#arrl)"
                   />
                 </svg>
               </div>
@@ -1154,27 +1500,6 @@
               </div>
             </article>
 
-            <article class="project-card reveal">
-              <p class="project-card__label">Team project</p>
-              <h3 class="project-card__title">Local Loop</h3>
-              <p class="project-card__blurb">
-                Campus happenings live in group chats and paper flyers, so most
-                students miss them. Local Loop is a React + Google Maps API +
-                Tailwind community app for map-based discovery of events and
-                places around campus, with quick posting, filtered study-spot
-                search, and real-time issue reporting — presented to judges at
-                MadCoders' end-of-year symposium.
-              </p>
-              <ul class="tag-row" aria-label="Technologies used">
-                <li><span class="tag">React</span></li>
-                <li><span class="tag">Google Maps API</span></li>
-                <li><span class="tag">Tailwind CSS</span></li>
-                <li><span class="tag">Netlify</span></li>
-              </ul>
-              <div class="project-card__links">
-                <a href="projects/local-loop.html">Read more →</a>
-              </div>
-            </article>
 
             <article class="project-card reveal">
               <p class="project-card__label">Academic project</p>
@@ -1215,13 +1540,19 @@
                 <p class="xp-item__org">ZenZiee Corp · Remote</p>
                 <ul>
                   <li>
-                    Lead frontend feature development in SwiftUI for an
+                    Led frontend feature development in SwiftUI for an
                     NSF-funded mobile app (NSF iCAP program) built to reduce
                     anxiety and strengthen friendships among teens, driving
                     architecture decisions and code review across the iOS team.
                   </li>
                   <li>
-                    Build mood-driven UI — dynamic profile avatars that reflect
+                    Hardened the image-generation routes of the Go API on ECS
+                    Fargate, porting two Python subprocess calls natively into
+                    Go and replacing a shared fixed output file that let
+                    concurrent requests overwrite each other's images.
+                  </li>
+                  <li>
+                    Built mood-driven UI — dynamic profile avatars that reflect
                     a user's selected mood, and a multi-option style-selection
                     flow — using asset catalogs, layered ZStack layouts, and
                     gradient overlays.
@@ -1232,12 +1563,12 @@
                     redundant API call volume.
                   </li>
                   <li>
-                    Refactor existing frontend structures and automate recurring
+                    Refactored existing frontend structures and automated recurring
                     processes to reduce engineering overhead.
                   </li>
                   <li>
-                    Run a feature-branch Git workflow across the team in Xcode
-                    and GitHub, and align iOS work with backend, infrastructure,
+                    Ran a feature-branch Git workflow across the team in Xcode
+                    and GitHub, and aligned iOS work with backend, infrastructure,
                     and product priorities in weekly cross-team meetings.
                   </li>
                 </ul>
@@ -1253,13 +1584,13 @@
                 </p>
                 <ul>
                   <li>
-                    Led a team of 3 interns building and optimizing synthetic
+                    Directed a team of 3 interns building and tuning synthetic
                     data generation pipelines over large relational datasets.
                   </li>
                   <li>
-                    Achieved ~30% query performance gains on 1M+ row datasets by
-                    applying Quicksort and Merge Sort strategies alongside T-SQL
-                    query and index optimization.
+                    Boosted query performance ~30% on 1M+ row datasets through
+                    T-SQL query and index optimization alongside Quicksort and
+                    Merge Sort benchmarks in Visual Basic.
                   </li>
                   <li>
                     Delegated tasks, reviewed intern code, and tracked progress
@@ -1273,29 +1604,6 @@
               </div>
             </article>
 
-            <article class="xp-item reveal">
-              <p class="xp-item__dates">July 2024 — Present</p>
-              <div>
-                <h3 class="xp-item__role">Math &amp; Computer Science Tutor</h3>
-                <p class="xp-item__org">High School Tutors · Hybrid</p>
-                <ul>
-                  <li>
-                    Deliver one-on-one and small-group tutoring in mathematics
-                    and computer science with lesson plans tailored to each
-                    student.
-                  </li>
-                  <li>
-                    Break down algorithms, data structures, and math concepts
-                    for students at varying skill levels, often under time
-                    pressure.
-                  </li>
-                  <li>
-                    Track progress across sessions and adjust curricula to
-                    target weak areas.
-                  </li>
-                </ul>
-              </div>
-            </article>
           </div>
         </div>
       </section>
@@ -1306,6 +1614,22 @@
           <h2 class="section-title">Leadership &amp; Involvement</h2>
 
           <div class="xp-list">
+            <article class="xp-item reveal">
+              <p class="xp-item__dates">2026</p>
+              <div>
+                <h3 class="xp-item__role">3rd Place, Hack Midwest 2026</h3>
+                <p class="xp-item__org">
+                  Corporate &amp; Collegiate Division · Kansas City
+                </p>
+                <ul>
+                  <li>
+                    Built <a href="#leash">Leash</a>, a payment-control layer
+                    for AI shopping agents, with a team of 3 in 24 hours.
+                  </li>
+                </ul>
+              </div>
+            </article>
+
             <article class="xp-item reveal">
               <p class="xp-item__dates">2026 — 2027</p>
               <div>
@@ -1326,10 +1650,6 @@
                   <li>
                     Set up and manage QR-code-based attendance tracking for
                     events.
-                  </li>
-                  <li>
-                    Presented Local Loop to a panel of judges at the club's
-                    end-of-year symposium as a general member.
                   </li>
                 </ul>
               </div>
@@ -1354,6 +1674,20 @@
                 </ul>
               </div>
             </article>
+
+            <article class="xp-item reveal">
+              <p class="xp-item__dates">2024 to Present</p>
+              <div>
+                <h3 class="xp-item__role">Math &amp; CS Tutor</h3>
+                <p class="xp-item__org">High School Tutors · Volunteer</p>
+                <ul>
+                  <li>
+                    Tutor students one-on-one and in small groups in math and
+                    computer science.
+                  </li>
+                </ul>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -1369,13 +1703,15 @@
               <ul class="tag-row">
                 <li><span class="tag">Python</span></li>
                 <li><span class="tag">Java</span></li>
+                <li><span class="tag">JavaScript</span></li>
+                <li><span class="tag">TypeScript</span></li>
+                <li><span class="tag">SQL / T-SQL</span></li>
+                <li><span class="tag">Go</span></li>
                 <li><span class="tag">C / C++</span></li>
                 <li><span class="tag">Swift</span></li>
-                <li><span class="tag">TypeScript</span></li>
-                <li><span class="tag">JavaScript</span></li>
                 <li><span class="tag">C#</span></li>
-                <li><span class="tag">SQL / T-SQL</span></li>
                 <li><span class="tag">RISC-V Assembly</span></li>
+                <li><span class="tag">Visual Basic</span></li>
                 <li><span class="tag">HTML / CSS</span></li>
               </ul>
             </div>
@@ -1391,6 +1727,10 @@
                 <li><span class="tag">Tailwind CSS</span></li>
                 <li><span class="tag">JavaFX</span></li>
                 <li><span class="tag">NumPy</span></li>
+                <li><span class="tag">Spring Boot</span></li>
+                <li><span class="tag">Vue.js</span></li>
+                <li><span class="tag">Pydantic</span></li>
+                <li><span class="tag">Strands Agents SDK</span></li>
               </ul>
             </div>
 
@@ -1407,6 +1747,11 @@
                 <li><span class="tag">Supabase</span></li>
                 <li><span class="tag">Git</span></li>
                 <li><span class="tag">Vercel · Netlify</span></li>
+                <li><span class="tag">Kubernetes</span></li>
+                <li><span class="tag">Akamai Cloud (LKE)</span></li>
+                <li><span class="tag">ALB</span></li>
+                <li><span class="tag">Secrets Manager</span></li>
+                <li><span class="tag">CloudWatch</span></li>
               </ul>
             </div>
 
@@ -1424,6 +1769,7 @@
                 <li><span class="tag">LLM integration</span></li>
                 <li><span class="tag">MCP servers</span></li>
                 <li><span class="tag">Vercel AI SDK</span></li>
+                <li><span class="tag">Agentic AI systems</span></li>
               </ul>
             </div>
 
@@ -1439,6 +1785,7 @@
                 <li><span class="tag">Linux / Bash</span></li>
                 <li><span class="tag">OOP</span></li>
                 <li><span class="tag">Testing &amp; debugging</span></li>
+                <li><span class="tag">Machine Learning</span></li>
               </ul>
             </div>
           </div>
@@ -1466,12 +1813,12 @@
           <p class="eyebrow">Get in touch</p>
           <h2 class="section-title">Contact</h2>
           <p class="contact__lede">
-            I'm looking for software engineering and AI-lab internships. If
-            something here caught your eye, my inbox is open.
+            I'm looking for Summer 2027 software engineering and AI-lab
+            internships. If something here caught your eye, my inbox is open.
           </p>
 
-          <a class="contact__email" href="mailto:apall@wisc.edu"
-            >apall@wisc.edu</a
+          <a class="contact__email" href="mailto:adityapalluw@gmail.com"
+            >adityapalluw@gmail.com</a
           >
 
           <div class="contact__links">

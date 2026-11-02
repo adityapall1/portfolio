@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Leash · Aditya Pall</title>
+  <meta name="description" content="Leash: a payment-control layer that checks every purchase an AI shopping agent makes against a human-approved spending mandate, built by Aditya Pall and team.">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a class="nav__brand" href="../index.html">Aditya Pall</a>
+      <ul class="nav__links">
+        <li><a href="../index.html#projects">← All projects</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <header class="case-hero">
+      <div class="container container--narrow">
+        <p class="eyebrow">Case study · Hackathon project</p>
+        <h1 class="case-hero__title">Leash</h1>
+        <p class="case-hero__lede">
+          A payment-control layer for AI shopping agents. A human approves what
+          an agent may spend, and deterministic code holds every purchase to
+          that approval before a payment credential is issued.
+        </p>
+        <ul class="case-hero__facts">
+          <li>Team of 3 · Hack Midwest 2026</li>
+          <li>Built in 24 hours</li>
+          <li><a href="https://github.com/adityapall1/leash" target="_blank" rel="noopener">github.com/adityapall1/leash ↗</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <article class="case-body container container--narrow">
+
+      <h2>The problem</h2>
+      <p>
+        AI shopping agents can spend real money now. That works until an agent
+        gets confused, or gets hijacked by a prompt injection, and buys
+        something you never asked for. Giving an agent your card number means
+        trusting it with everything the card can do.
+      </p>
+
+      <h2>How it works</h2>
+      <p>
+        Leash sits between the agent and your card. The agent never holds a
+        real payment method. It has to ask, and every request is checked
+        against limits a human signed off on.
+      </p>
+      <ul>
+        <li>
+          <strong>The agent proposes a mandate.</strong> It calls
+          <code>propose_mandate</code> with a category, a maximum amount in
+          cents, a description, a maximum quantity, a maximum number of
+          purchases, and whether subscriptions or recurring charges are
+          allowed.
+        </li>
+        <li>
+          <strong>A human approves it.</strong> The mandate waits on the
+          dashboard until a person approves it.
+        </li>
+        <li>
+          <strong>The agent asks to pay.</strong> When it is ready to buy, it
+          calls <code>request_payment</code>.
+        </li>
+        <li>
+          <strong>Code checks the request.</strong> The backend compares the
+          request against the approved mandate with deterministic code. Only a
+          request that matches gets a single-use credential. Anything else is
+          blocked.
+        </li>
+        <li>
+          <strong>A kill switch.</strong> The dashboard also has a kill
+          switch, and only the human can reach it.
+        </li>
+      </ul>
+
+      <h2>Architecture</h2>
+      <div class="project-card__diagram">
+        <svg viewBox="0 0 540 220" role="img"
+             aria-label="Leash architecture: an AI agent built with Claude and Strands calls an MCP server with four tools, which forwards to a FastAPI backend; the backend runs a deterministic mandate check with no LLM, so a matching purchase gets a single-use card and anything else is blocked; a human approves mandates and controls the kill switch from a dashboard that talks to the backend; the MCP server and backend run on Kubernetes on Akamai LKE."
+             font-family="IBM Plex Mono, monospace">
+          <title>Leash system architecture</title>
+          <defs>
+            <marker id="arrl" viewBox="0 0 8 8" refX="7" refY="4"
+                    markerWidth="6.5" markerHeight="6.5"
+                    orient="auto-start-reverse">
+              <path d="M0 0 L8 4 L0 8 z" fill="#8F8768"/>
+            </marker>
+          </defs>
+          <rect x="192" y="6" width="344" height="204" rx="8"
+                fill="none" stroke="#CDC5A9" stroke-dasharray="5 5"/>
+          <text x="524" y="22" text-anchor="end" font-size="10"
+                fill="#8F8768" letter-spacing="2">Akamai LKE · Kubernetes</text>
+          <rect x="16" y="28" width="128" height="48" rx="6"
+                fill="#FFFDF6" stroke="#DDD4BC"/>
+          <text x="80" y="49" text-anchor="middle" font-size="12"
+                font-weight="500" fill="#211E16">AI agent</text>
+          <text x="80" y="65" text-anchor="middle" font-size="10"
+                fill="#6E6754">Claude · Strands</text>
+          <rect x="208" y="28" width="128" height="48" rx="6"
+                fill="#FFFDF6" stroke="#DDD4BC"/>
+          <text x="272" y="49" text-anchor="middle" font-size="12"
+                font-weight="500" fill="#211E16">MCP server</text>
+          <text x="272" y="65" text-anchor="middle" font-size="10"
+                fill="#6E6754">4 tools</text>
+          <rect x="384" y="28" width="140" height="48" rx="6"
+                fill="#FFFDF6" stroke="#DDD4BC"/>
+          <text x="454" y="49" text-anchor="middle" font-size="12"
+                font-weight="500" fill="#211E16">FastAPI</text>
+          <text x="454" y="65" text-anchor="middle" font-size="10"
+                fill="#6E6754">backend</text>
+          <line x1="148" y1="52" x2="202" y2="52"
+                stroke="#8F8768" stroke-width="1.2" marker-end="url(#arrl)"/>
+          <line x1="340" y1="52" x2="378" y2="52"
+                stroke="#8F8768" stroke-width="1.2" marker-end="url(#arrl)"/>
+          <rect x="384" y="124" width="140" height="48" rx="6"
+                fill="#FFFDF6" stroke="#2843B0" stroke-width="1.5"/>
+          <text x="454" y="145" text-anchor="middle" font-size="12"
+                font-weight="500" fill="#2843B0">Mandate check</text>
+          <text x="454" y="161" text-anchor="middle" font-size="9.5"
+                fill="#6E6754">deterministic · no LLM</text>
+          <line x1="470" y1="76" x2="470" y2="118"
+                stroke="#8F8768" stroke-width="1.2" marker-end="url(#arrl)"/>
+          <rect x="216" y="108" width="136" height="40" rx="6"
+                fill="#FFFDF6" stroke="#DDD4BC"/>
+          <text x="284" y="125" text-anchor="middle" font-size="11"
+                font-weight="500" fill="#211E16">Single-use card</text>
+          <text x="284" y="140" text-anchor="middle" font-size="9.5"
+                fill="#6E6754">match</text>
+          <rect x="216" y="160" width="136" height="40" rx="6"
+                fill="none" stroke="#CDC5A9" stroke-dasharray="5 5"/>
+          <text x="284" y="177" text-anchor="middle" font-size="11"
+                font-weight="500" fill="#6E6754">Blocked</text>
+          <text x="284" y="192" text-anchor="middle" font-size="9.5"
+                fill="#8F8768">no match</text>
+          <path d="M 380 148 H 368 V 128 H 358" fill="none"
+                stroke="#8F8768" stroke-width="1.2" marker-end="url(#arrl)"/>
+          <path d="M 368 148 V 180 H 358" fill="none"
+                stroke="#8F8768" stroke-width="1.2" marker-end="url(#arrl)"/>
+          <rect x="16" y="124" width="128" height="48" rx="6"
+                fill="#FFFDF6" stroke="#DDD4BC"/>
+          <text x="80" y="145" text-anchor="middle" font-size="12"
+                font-weight="500" fill="#211E16">Dashboard</text>
+          <text x="80" y="161" text-anchor="middle" font-size="9.5"
+                fill="#6E6754">approve · kill switch</text>
+          <path d="M 80 124 V 98 H 416 V 82" fill="none"
+                stroke="#8F8768" stroke-width="1.2" marker-end="url(#arrl)"/>
+        </svg>
+      </div>
+      <ul>
+        <li><strong>Agent:</strong> Claude, running on the Strands Agents SDK, reaches Leash only through the MCP server.</li>
+        <li><strong>MCP server:</strong> four tools over stateless Streamable HTTP, each a thin wrapper over one backend route.</li>
+        <li><strong>Backend:</strong> FastAPI. It stores mandates and runs the mandate check before any credential is issued.</li>
+        <li><strong>Dashboard:</strong> where the human approves mandates and controls the kill switch.</li>
+        <li><strong>Infrastructure:</strong> the services run on Kubernetes on Akamai LKE.</li>
+      </ul>
+
+      <h2>My part</h2>
+      <p>
+        I owned the MCP server. It is built on the official MCP Python SDK
+        over stateless Streamable HTTP, and it forwards the agent's bearer
+        token to the backend unchanged. It exposes four tools,
+        <code>propose_mandate</code>, <code>list_mandates</code>,
+        <code>request_payment</code>, and <code>check_status</code>, and each
+        one is a thin wrapper over a single API route.
+      </p>
+      <p>
+        I deliberately left out any tool that could approve a purchase, raise
+        a limit, or flip the kill switch. A hijacked agent can ask for a
+        purchase, but it has no way to approve one. Backend failures come back
+        to the agent as structured error results instead of exceptions, and
+        every money value is an integer number of cents.
+      </p>
+      <p>
+        I also helped with the Kubernetes deployment and the FastAPI backend.
+      </p>
+
+      <h2>The team</h2>
+      <ul>
+        <li><strong>Cameron Chapman:</strong> infrastructure, Kubernetes on Akamai LKE.</li>
+        <li><strong>Rishi Madhavan:</strong> frontend, FastAPI backend, database.</li>
+        <li><strong>Aditya Pall:</strong> MCP server, plus help on the Kubernetes deployment and the backend.</li>
+      </ul>
+
+      <h2>Design decisions</h2>
+      <p>
+        <strong>No LLM in the authorization path.</strong> A model deciding
+        whether to pay can be talked into it by the same prompt injection that
+        hijacked the agent. A plain comparison in code can't be.
+      </p>
+      <p>
+        <strong>No approve tool on the MCP server.</strong> Permission only
+        ever flows from the human to the agent, so the tool list itself is the
+        security boundary.
+      </p>
+      <p>
+        <strong>Integer cents.</strong> Floating point rounding has no business
+        near money.
+      </p>
+      <p>
+        <strong>Structured errors.</strong> An agent can read an error result
+        and try something else, while an exception just ends its turn.
+      </p>
+      <p>
+        <strong>Stateless Streamable HTTP.</strong> Any replica can serve any
+        request, so the server scales across pods without sticky sessions.
+      </p>
+
+      <h2>Outcome</h2>
+      <p>
+        Leash took 3rd place in the Corporate &amp; Collegiate division at
+        Hack Midwest 2026 in Kansas City.
+      </p>
+
+      <h2>Stack</h2>
+      <ul class="tag-row" aria-label="Full technology stack">
+        <li><span class="tag">Python</span></li>
+        <li><span class="tag">FastAPI</span></li>
+        <li><span class="tag">MCP Python SDK</span></li>
+        <li><span class="tag">Streamable HTTP</span></li>
+        <li><span class="tag">Strands Agents SDK</span></li>
+        <li><span class="tag">Claude</span></li>
+        <li><span class="tag">Kubernetes</span></li>
+        <li><span class="tag">Akamai Cloud (LKE)</span></li>
+      </ul>
+
+      <a class="case-back" href="../index.html#projects">← Back to all projects</a>
+    </article>
+
+  </main>
+
+  <footer class="footer footer--light">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <span>© 2026 Aditya Pall</span>
+      <a href="../index.html">adityapall — home</a>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

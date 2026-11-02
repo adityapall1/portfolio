@@ -304,6 +304,7 @@ li { margin-bottom: 0.4em; }
   padding: 26px;
   display: flex;
   flex-direction: column;
+  scroll-margin-top: calc(var(--nav-height) + 16px);
   transition: transform 0.25s ease, border-color 0.25s ease,
               box-shadow 0.25s ease;
 }
